@@ -6,4 +6,6 @@ import HTTP_STATUS_CODES from '@src/common/constants/HTTP_STATUS_CODES';
 import { IReq, IRes } from './common/types';
 import { parseReq } from './common/util';
 
-export const register = () => {};
+export const register = () => {
+  console.log('ahihi');
+};
