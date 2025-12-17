@@ -52,7 +52,7 @@ export default defineConfig(
       'max-len': [
         'warn',
         {
-          code: 80,
+          code: 100,
         },
       ],
       '@stylistic/semi': ['warn', 'always'],
