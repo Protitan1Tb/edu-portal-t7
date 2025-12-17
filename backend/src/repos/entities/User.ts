@@ -43,21 +43,22 @@ export class User {
 
   @Column({
     name: 'forget_password_token',
+    nullable: true,
   })
   forgetPasswordToken?: string;
 
-  @OneToMany(() => UserPolicies, (userPolicies) => userPolicies.userId)
-  userPolicies?: UserPolicies[];
+  // @OneToMany(() => UserPolicies, (userPolicies) => userPolicies.user)
+  // userPolicies?: UserPolicies[];
 
-  @OneToMany(() => Transactions, (transactions) => transactions.userId)
-  transactions?: Collection<Transactions>;
+  // @OneToMany(() => Transactions, (transactions) => transactions.userId)
+  // transactions?: Collection<Transactions>;
 
-  @OneToMany(() => Classes, (classes) => classes.studentId)
-  classes?: Collection<Classes>;
+  // @OneToMany(() => Classes, (classes) => classes.studentId)
+  // classes?: Collection<Classes>;
 
-  @OneToMany(() => Classes, (classes) => classes.lecturerId)
-  lecturedClasses?: Collection<Classes>;
+  // @OneToMany(() => Classes, (classes) => classes.lecturerId)
+  // lecturedClasses?: Collection<Classes>;
 
-  @OneToMany(() => CourseResults, (courseResults) => courseResults.userId)
-  courseResults?: Collection<CourseResults>;
+  // @OneToMany(() => CourseResults, (courseResults) => courseResults.userId)
+  // courseResults?: Collection<CourseResults>;
 }

@@ -27,9 +27,9 @@ export class Semesters {
   })
   toYear: number;
 
-  @OneToMany(() => Transactions, (transactions) => transactions.semesterId)
-  transactions?: Transactions[];
+  // @OneToMany(() => Transactions, (transactions) => transactions.semesterId)
+  // transactions?: Transactions[];
 
-  @OneToMany(() => Classes, (classes) => classes.semesterId)
-  classes?: Classes[];
+  // @OneToMany(() => Classes, (classes) => classes.semesterId)
+  // classes?: Classes[];
 }

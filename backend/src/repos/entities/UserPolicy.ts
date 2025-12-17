@@ -1,6 +1,6 @@
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { User } from './User';
-import { Policies } from './Policy';
+import { Policy } from './Policy';
 
 @Entity({
   name: 'user_policies',
@@ -21,9 +21,9 @@ export class UserPolicies {
   })
   policyId: string;
 
-  @ManyToOne(() => User, (user) => user.id)
-  user?: User;
+  // @ManyToOne(() => User, (user) => user.id)
+  // user?: User;
 
-  @ManyToOne(() => Policies, (policies) => policies.id)
-  policy?: Policies;
+  // @ManyToOne(() => Policy, (policies) => policies.id)
+  // policy?: Policy;
 }

@@ -58,18 +58,18 @@ export class Classes {
   })
   semesterId: number;
 
-  @ManyToOne(() => Semesters, (semesters) => semesters.id)
-  semester?: Semesters;
+  // @ManyToOne(() => Semesters, (semesters) => semesters.id)
+  // semester?: Semesters;
 
-  @OneToOne(() => User, (lecturer) => lecturer.id)
-  lecturer?: User;
+  // @OneToOne(() => User, (lecturer) => lecturer.id)
+  // lecturer?: User;
 
-  @ManyToOne(() => User, (student) => student.id)
-  student?: User;
+  // @ManyToOne(() => User, (student) => student.id)
+  // student?: User;
 
-  @OneToOne(() => Course, (course) => course.id)
-  course?: Course;
+  // @OneToOne(() => Course, (course) => course.id)
+  // course?: Course;
 
-  @OneToOne(() => Rooms, (room) => room.id)
-  room?: Rooms;
+  // @OneToOne(() => Rooms, (room) => room.id)
+  // room?: Rooms;
 }

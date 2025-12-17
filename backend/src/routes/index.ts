@@ -1,7 +1,7 @@
 import { Router } from 'express';
 
 import PATHS from '@src/common/constants/PATHS';
-import UserRoutes from './UserRoutes';
+import * as UserRoutes from './UserRoutes';
 
 /******************************************************************************
                                 Setup
@@ -15,10 +15,7 @@ const apiRouter = Router();
 const userRouter = Router();
 
 // Get all users
-userRouter.get(PATHS.Users.Get, UserRoutes.getAll);
-userRouter.post(PATHS.Users.Add, UserRoutes.add);
-userRouter.put(PATHS.Users.Update, UserRoutes.update);
-userRouter.delete(PATHS.Users.Delete, UserRoutes.delete);
+userRouter.post(PATHS.Users.Add, UserRoutes.register);
 
 // Add UserRouter
 apiRouter.use(PATHS.Users.Base, userRouter);

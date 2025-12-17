@@ -4,7 +4,7 @@ import { UserPolicies } from './UserPolicy';
 @Entity({
   name: 'policies',
 })
-export class Policies {
+export class Policy {
   @PrimaryGeneratedColumn()
   id: number;
 
@@ -19,6 +19,6 @@ export class Policies {
   })
   discountPercent: string;
 
-  @OneToMany(() => UserPolicies, (userPolicies) => userPolicies.policyId)
-  userPolicies?: UserPolicies[];
+  // @OneToMany(() => UserPolicies, (userPolicies) => userPolicies.policyId)
+  // userPolicies?: UserPolicies[];
 }

@@ -12,6 +12,7 @@ export class Course {
   @Column({
     nullable: false,
     unique: true,
+    type: 'varchar',
   })
   code: string;
 
@@ -28,6 +29,7 @@ export class Course {
   @Column({
     name: 'parent_course_id',
     nullable: true,
+    type: 'integer',
   })
   parentCourseId: number | null;
 
@@ -36,12 +38,12 @@ export class Course {
   })
   price: number;
 
-  @OneToMany(() => CourseResults, (courseResults) => courseResults.courseId)
-  courseResults?: CourseResults[];
+  // @OneToMany(() => CourseResults, (courseResults) => courseResults.courseId)
+  // courseResults?: CourseResults[];
 
-  @OneToOne(() => Course, (parent_course_id) => parent_course_id.id)
-  parentCourse?: Course;
+  // @OneToOne(() => Course, (parent_course_id) => parent_course_id.id)
+  // parentCourse?: Course;
 
-  @OneToOne(() => Classes, (classes) => classes.courseId)
-  classes?: Classes;
+  // @OneToOne(() => Classes, (classes) => classes.courseId)
+  // classes?: Classes;
 }
