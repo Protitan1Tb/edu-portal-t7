@@ -1,17 +1,16 @@
-import "reflect-metadata";
-import logger from "jet-logger";
+import 'reflect-metadata';
+import logger from 'jet-logger';
 
-import ENV from "@src/common/constants/ENV";
-import server from "./server";
-import { AppDataSource } from "./repos/data-source";
-import { User } from "./repos/entities/User";
+import ENV from '@src/common/constants/ENV';
+import server from './server';
+import { AppDataSource } from './repos/data-source';
+import { User } from './repos/entities/User';
 
 /******************************************************************************
                                 Constants
 ******************************************************************************/
 
-const SERVER_START_MSG =
-  "Express server started on port: " + ENV.Port.toString();
+const SERVER_START_MSG = 'Express server started on port: ' + ENV.Port.toString();
 
 /******************************************************************************
                                   Run
@@ -20,7 +19,7 @@ const SERVER_START_MSG =
 const start = async () => {
   try {
     await AppDataSource.initialize();
-    logger.info("Data Source has been initialized!");
+    logger.info('Data Source has been initialized!');
 
     // Start the server
     server.listen(ENV.Port, (err) => {

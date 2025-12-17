@@ -3,13 +3,11 @@ import { Router } from 'express';
 import PATHS from '@src/common/constants/PATHS';
 import UserRoutes from './UserRoutes';
 
-
 /******************************************************************************
                                 Setup
 ******************************************************************************/
 
 const apiRouter = Router();
-
 
 // ** Add UserRouter ** //
 
@@ -24,7 +22,6 @@ userRouter.delete(PATHS.Users.Delete, UserRoutes.delete);
 
 // Add UserRouter
 apiRouter.use(PATHS.Users.Base, userRouter);
-
 
 /******************************************************************************
                                 Export default

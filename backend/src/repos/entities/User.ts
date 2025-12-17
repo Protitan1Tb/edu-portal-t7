@@ -1,19 +1,19 @@
-import { Entity, Column, PrimaryGeneratedColumn } from "typeorm";
+import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity({
-  name: "users"
+  name: 'users',
 })
 export class User {
   @PrimaryGeneratedColumn()
   id: number;
 
   @Column({
-    unique: true
+    unique: true,
   })
   username: string;
 
   @Column({
-    name: "hashed_password"
+    name: 'hashed_password',
   })
   hashedPassword: string;
 }
