@@ -32,7 +32,7 @@ export default defineConfig(
     rules: {
       '@typescript-eslint/no-unsafe-assignment': 0,
       '@typescript-eslint/no-unsafe-call': 0,
-      '@typescript-eslint/explicit-member-accessibility': 'warn',
+      '@typescript-eslint/explicit-member-accessibility': 'off',
       '@typescript-eslint/no-misused-promises': 0,
       '@typescript-eslint/no-floating-promises': 0,
       '@typescript-eslint/no-confusing-void-expression': 0,
@@ -86,7 +86,7 @@ export default defineConfig(
       'comma-dangle': ['warn', 'always-multiline'],
       'no-console': 1,
       'no-extra-boolean-cast': 0,
-      indent: ['warn', 2],
+      // indent: ['warn', 2],
       quotes: ['warn', 'single'],
       'n/no-process-env': 1,
       'n/no-missing-import': 0,
