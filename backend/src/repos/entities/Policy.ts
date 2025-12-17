@@ -11,13 +11,15 @@ export class Policy {
   @Column({
     name: 'name',
     nullable: false,
+    type: 'varchar',
   })
   policyName: string;
   @Column({
     name: 'discount_percent',
     nullable: false,
+    type: 'integer',
   })
-  discountPercent: string;
+  discountPercent: number;
 
   // @OneToMany(() => UserPolicies, (userPolicies) => userPolicies.policyId)
   // userPolicies?: UserPolicies[];

@@ -1,60 +1,68 @@
 import { Column, Entity, ManyToOne, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
-import { Semesters } from './Semester';
+import { Semester } from './Semester';
 import { User } from './User';
 import { Course } from './Course';
-import { Rooms } from './Room';
+import { Room } from './Room';
 
 @Entity({
   name: 'classes',
 })
-export class Classes {
+export class Class {
   @PrimaryGeneratedColumn()
   id: number;
 
   @Column({
     name: 'student_id',
     nullable: false,
+    type: 'integer',
   })
   studentId: number;
 
   @Column({
     name: ' lecturer_id',
     nullable: false,
+    type: 'integer',
   })
   lecturerId: number;
 
   @Column({
     name: 'course_id',
     nullable: false,
+    type: 'integer',
   })
   courseId: number;
 
   @Column({
     nullable: false,
+    type: 'integer',
   })
   count: number;
 
   @Column({
     name: 'room_id',
     nullable: false,
+    type: 'integer',
   })
   roomId: number;
 
   @Column({
     name: 'from_session',
     nullable: false,
+    type: 'integer',
   })
   fromSession: number;
 
   @Column({
     name: 'to_session',
     nullable: false,
+    type: 'integer',
   })
   toSession: number;
 
   @Column({
     name: 'semester_id',
     nullable: false,
+    type: 'integer',
   })
   semesterId: number;
 

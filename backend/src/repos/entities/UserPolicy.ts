@@ -12,12 +12,14 @@ export class UserPolicies {
   @Column({
     name: 'user_id',
     nullable: false,
+    type: 'integer',
   })
   userId: number;
 
   @Column({
     name: 'policy_id',
     nullable: false,
+    type: 'varchar',
   })
   policyId: string;
 

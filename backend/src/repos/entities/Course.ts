@@ -1,6 +1,6 @@
 import { Column, Entity, OneToMany, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
-import { CourseResults } from './CourseResult';
-import { Classes } from './Class';
+import { CourseResult } from './CourseResult';
+import { Class } from './Class';
 
 @Entity({
   name: 'courses',
@@ -18,11 +18,13 @@ export class Course {
 
   @Column({
     nullable: false,
+    type: 'varchar',
   })
   title: string;
 
   @Column({
     nullable: false,
+    type: 'varchar',
   })
   content: string;
 
@@ -35,6 +37,7 @@ export class Course {
 
   @Column({
     nullable: false,
+    type: 'integer',
   })
   price: number;
 

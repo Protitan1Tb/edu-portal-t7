@@ -1,8 +1,8 @@
 import { Entity, Column, PrimaryGeneratedColumn, Collection, ManyToOne, OneToMany } from 'typeorm';
 import { UserPolicies } from './UserPolicy';
-import { Transactions } from './Transaction';
-import { Classes } from './Class';
-import { CourseResults } from './CourseResult';
+import { Transaction } from './Transaction';
+import { Class } from './Class';
+import { CourseResult } from './CourseResult';
 
 export enum UserRole {
   STUDENT = 'STUDENT',
@@ -19,12 +19,14 @@ export class User {
   @Column({
     unique: true,
     nullable: false,
+    type: 'varchar',
   })
   username: string;
 
   @Column({
     name: 'hashed_password',
     nullable: false,
+    type: 'varchar',
   })
   hashedPassword: string;
 
@@ -38,12 +40,14 @@ export class User {
   @Column({
     unique: true,
     nullable: false,
+    type: 'varchar',
   })
   email: string;
 
   @Column({
     name: 'forget_password_token',
     nullable: true,
+    type: 'varchar',
   })
   forgetPasswordToken?: string;
 
