@@ -2,6 +2,7 @@ import { Router } from 'express';
 
 import PATHS from '@src/common/constants/PATHS';
 import * as UserController from '../controllers/user.controller';
+import { validateBody } from '@src/middleware/validateBody';
 
 /******************************************************************************
                                 Setup
@@ -14,7 +15,11 @@ const apiRouter = Router();
 // Init router
 const userRouter = Router();
 
-userRouter.post(PATHS.Users.Register, UserController.register);
+userRouter.post(
+  PATHS.Users.Register,
+  validateBody(UserController.registerSchema),
+  UserController.register,
+);
 
 // Add UserRouter
 apiRouter.use(PATHS.Users.Base, userRouter);

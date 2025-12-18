@@ -1,7 +1,7 @@
 import { Entity, Column, PrimaryGeneratedColumn, OneToMany } from 'typeorm';
 
 // Use 'import type' for type-only imports to avoid circular dependency issues at runtime
-import type { UserPolicies } from './UserPolicy';
+import type { UserPolicy } from './UserPolicy';
 import type { Transaction } from './Transaction';
 import type { Class } from './Class';
 import type { CourseResult } from './CourseResult';
@@ -55,8 +55,8 @@ export class User {
 
   // Relations use arrow functions to avoid circular dependency issues
   // The arrow function defers resolution until runtime when all modules are loaded
-  @OneToMany('UserPolicies', 'user')
-  userPolicies?: UserPolicies[];
+  @OneToMany('UserPolicy', 'user')
+  userPolicies?: UserPolicy[];
 
   @OneToMany('Transaction', 'user')
   transactions?: Transaction[];

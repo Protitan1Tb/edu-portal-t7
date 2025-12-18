@@ -1,7 +1,7 @@
 import { DataSource } from 'typeorm';
 import { User } from './entities/User';
 import { Policy } from './entities/Policy';
-import { UserPolicies } from './entities/UserPolicy';
+import { UserPolicy } from './entities/UserPolicy';
 import { Class } from './entities/Class';
 import { Course } from './entities/Course';
 import { CourseResult } from './entities/CourseResult';
@@ -15,17 +15,17 @@ export const AppDataSource = new DataSource({
   port: 6000,
   username: 'postgres',
   password: '123456',
-  database: 'postgres',
+  database: 'Edu-portal',
   synchronize: false, // dong bo giữa entity -> real DB
   logging: true,
-  entities: [User, Policy, UserPolicies, Class, Course, CourseResult, Room, Semester, Transaction],
+  entities: [User, Policy, UserPolicy, Class, Course, CourseResult, Room, Semester, Transaction],
   subscribers: [],
   migrations: [],
 });
 
 export const userRepo = AppDataSource.getRepository(User);
 export const policyRepo = AppDataSource.getRepository(Policy);
-export const userPoliciesRepo = AppDataSource.getRepository(UserPolicies);
+export const userPoliciesRepo = AppDataSource.getRepository(UserPolicy);
 export const classRepo = AppDataSource.getRepository(Class);
 export const courseRepo = AppDataSource.getRepository(Course);
 export const courseResultRepo = AppDataSource.getRepository(CourseResult);

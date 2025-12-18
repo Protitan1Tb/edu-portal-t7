@@ -7,7 +7,7 @@ import type { Policy } from './Policy';
 @Entity({
   name: 'user_policies',
 })
-export class UserPolicies {
+export class UserPolicy {
   @PrimaryGeneratedColumn()
   id: number;
 
@@ -26,11 +26,11 @@ export class UserPolicies {
   policyId: string;
 
   // Use string-based relation to avoid circular dependency
-  @ManyToOne('User', 'userPolicies')
+  @ManyToOne('User', 'userPolicy')
   @JoinColumn({ name: 'user_id' })
   user?: User;
 
-  @ManyToOne('Policy', 'userPolicies')
+  @ManyToOne('Policy', 'userPolicy')
   @JoinColumn({ name: 'policy_id' })
   policy?: Policy;
 }
