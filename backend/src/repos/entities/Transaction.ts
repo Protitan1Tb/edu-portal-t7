@@ -1,11 +1,14 @@
-import { Semester } from './Semester';
-import { User } from './User';
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+
+// Use 'import type' for type-only imports to avoid circular dependency issues at runtime
+import type { Semester } from './Semester';
+import type { User } from './User';
 
 export enum TransactionStatus {
   PAID = 'PAID',
   OVERDUE = 'OVERDUE',
 }
+
 @Entity({
   name: 'transactions',
 })
@@ -19,6 +22,7 @@ export class Transaction {
     type: 'integer',
   })
   userId: number;
+
   @Column({
     name: 'semester_id',
     nullable: false,
@@ -46,9 +50,12 @@ export class Transaction {
   })
   paymentDate: Date;
 
-  // @ManyToOne(() => User, (user) => user.id)
-  // user?: User;
+  // Use string-based relation to avoid circular dependency
+  @ManyToOne('User', 'transactions')
+  @JoinColumn({ name: 'user_id' })
+  user?: User;
 
-  // @ManyToOne(() => Semesters, (semesters) => semesters.id)
-  // semester?: Semesters;
+  @ManyToOne('Semester', 'transactions')
+  @JoinColumn({ name: 'semester_id' })
+  semester?: Semester;
 }

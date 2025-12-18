@@ -1,8 +1,10 @@
-import { Column, Entity, ManyToOne, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
-import { Semester } from './Semester';
-import { User } from './User';
-import { Course } from './Course';
-import { Room } from './Room';
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+
+// Use 'import type' for type-only imports to avoid circular dependency issues at runtime
+import type { Semester } from './Semester';
+import type { User } from './User';
+import type { Course } from './Course';
+import type { Room } from './Room';
 
 @Entity({
   name: 'classes',
@@ -19,7 +21,7 @@ export class Class {
   studentId: number;
 
   @Column({
-    name: ' lecturer_id',
+    name: 'lecturer_id',
     nullable: false,
     type: 'integer',
   })
@@ -66,18 +68,24 @@ export class Class {
   })
   semesterId: number;
 
-  // @ManyToOne(() => Semesters, (semesters) => semesters.id)
-  // semester?: Semesters;
+  // Use string-based relation to avoid circular dependency
+  @ManyToOne('Semester', 'classes')
+  @JoinColumn({ name: 'semester_id' })
+  semester?: Semester;
 
-  // @OneToOne(() => User, (lecturer) => lecturer.id)
-  // lecturer?: User;
+  @ManyToOne('User', 'lecturedClasses')
+  @JoinColumn({ name: 'lecturer_id' })
+  lecturer?: User;
 
-  // @ManyToOne(() => User, (student) => student.id)
-  // student?: User;
+  @ManyToOne('User', 'classes')
+  @JoinColumn({ name: 'student_id' })
+  student?: User;
 
-  // @OneToOne(() => Course, (course) => course.id)
-  // course?: Course;
+  @ManyToOne('Course', 'classes')
+  @JoinColumn({ name: 'course_id' })
+  course?: Course;
 
-  // @OneToOne(() => Rooms, (room) => room.id)
-  // room?: Rooms;
+  @ManyToOne('Room', 'classes')
+  @JoinColumn({ name: 'room_id' })
+  room?: Room;
 }

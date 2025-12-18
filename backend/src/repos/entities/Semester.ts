@@ -1,6 +1,8 @@
 import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
-import { Transaction } from './Transaction';
-import { Class } from './Class';
+
+// Use 'import type' for type-only imports to avoid circular dependency issues at runtime
+import type { Transaction } from './Transaction';
+import type { Class } from './Class';
 
 @Entity({
   name: 'semesters',
@@ -30,9 +32,10 @@ export class Semester {
   })
   toYear: number;
 
-  // @OneToMany(() => Transactions, (transactions) => transactions.semesterId)
-  // transactions?: Transactions[];
+  // Use string-based relation to avoid circular dependency
+  @OneToMany('Transaction', 'semester')
+  transactions?: Transaction[];
 
-  // @OneToMany(() => Classes, (classes) => classes.semesterId)
-  // classes?: Classes[];
+  @OneToMany('Class', 'semester')
+  classes?: Class[];
 }

@@ -1,6 +1,8 @@
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
-import { User } from './User';
-import { Course } from './Course';
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+
+// Use 'import type' for type-only imports to avoid circular dependency issues at runtime
+import type { User } from './User';
+import type { Course } from './Course';
 
 @Entity({
   name: 'course_results',
@@ -36,9 +38,12 @@ export class CourseResult {
   })
   isPassed: boolean;
 
-  // @ManyToOne(() => User, (user) => user.id)
-  // user?: User;
+  // Use string-based relation to avoid circular dependency
+  @ManyToOne('User', 'courseResults')
+  @JoinColumn({ name: 'user_id' })
+  user?: User;
 
-  // @ManyToOne(() => Course, (course) => course.id)
-  // course?: Course;
+  @ManyToOne('Course', 'courseResults')
+  @JoinColumn({ name: 'course_id' })
+  course?: Course;
 }

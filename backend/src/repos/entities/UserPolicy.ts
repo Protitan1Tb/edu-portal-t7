@@ -1,6 +1,8 @@
 import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
-import { User } from './User';
-import { Policy } from './Policy';
+
+// Use 'import type' for type-only imports to avoid circular dependency issues at runtime
+import type { User } from './User';
+import type { Policy } from './Policy';
 
 @Entity({
   name: 'user_policies',
@@ -23,9 +25,12 @@ export class UserPolicies {
   })
   policyId: string;
 
-  // @ManyToOne(() => User, (user) => user.id)
-  // user?: User;
+  // Use string-based relation to avoid circular dependency
+  @ManyToOne('User', 'userPolicies')
+  @JoinColumn({ name: 'user_id' })
+  user?: User;
 
-  // @ManyToOne(() => Policy, (policies) => policies.id)
-  // policy?: Policy;
+  @ManyToOne('Policy', 'userPolicies')
+  @JoinColumn({ name: 'policy_id' })
+  policy?: Policy;
 }

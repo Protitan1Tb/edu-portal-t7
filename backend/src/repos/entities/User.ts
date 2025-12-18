@@ -1,8 +1,10 @@
-import { Entity, Column, PrimaryGeneratedColumn, Collection, ManyToOne, OneToMany } from 'typeorm';
-import { UserPolicies } from './UserPolicy';
-import { Transaction } from './Transaction';
-import { Class } from './Class';
-import { CourseResult } from './CourseResult';
+import { Entity, Column, PrimaryGeneratedColumn, OneToMany } from 'typeorm';
+
+// Use 'import type' for type-only imports to avoid circular dependency issues at runtime
+import type { UserPolicies } from './UserPolicy';
+import type { Transaction } from './Transaction';
+import type { Class } from './Class';
+import type { CourseResult } from './CourseResult';
 
 export enum UserRole {
   STUDENT = 'STUDENT',
@@ -51,18 +53,20 @@ export class User {
   })
   forgetPasswordToken?: string;
 
-  // @OneToMany(() => UserPolicies, (userPolicies) => userPolicies.user)
-  // userPolicies?: UserPolicies[];
+  // Relations use arrow functions to avoid circular dependency issues
+  // The arrow function defers resolution until runtime when all modules are loaded
+  @OneToMany('UserPolicies', 'user')
+  userPolicies?: UserPolicies[];
 
-  // @OneToMany(() => Transactions, (transactions) => transactions.userId)
-  // transactions?: Collection<Transactions>;
+  @OneToMany('Transaction', 'user')
+  transactions?: Transaction[];
 
-  // @OneToMany(() => Classes, (classes) => classes.studentId)
-  // classes?: Collection<Classes>;
+  @OneToMany('Class', 'student')
+  classes?: Class[];
 
-  // @OneToMany(() => Classes, (classes) => classes.lecturerId)
-  // lecturedClasses?: Collection<Classes>;
+  @OneToMany('Class', 'lecturer')
+  lecturedClasses?: Class[];
 
-  // @OneToMany(() => CourseResults, (courseResults) => courseResults.userId)
-  // courseResults?: Collection<CourseResults>;
+  @OneToMany('CourseResult', 'user')
+  courseResults?: CourseResult[];
 }

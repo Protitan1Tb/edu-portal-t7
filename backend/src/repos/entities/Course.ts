@@ -1,6 +1,8 @@
-import { Column, Entity, OneToMany, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
-import { CourseResult } from './CourseResult';
-import { Class } from './Class';
+import { Column, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+
+// Use 'import type' for type-only imports to avoid circular dependency issues at runtime
+import type { CourseResult } from './CourseResult';
+import type { Class } from './Class';
 
 @Entity({
   name: 'courses',
@@ -41,12 +43,18 @@ export class Course {
   })
   price: number;
 
-  // @OneToMany(() => CourseResults, (courseResults) => courseResults.courseId)
-  // courseResults?: CourseResults[];
+  // Use string-based relation to avoid circular dependency
+  @OneToMany('CourseResult', 'course')
+  courseResults?: CourseResult[];
 
-  // @OneToOne(() => Course, (parent_course_id) => parent_course_id.id)
-  // parentCourse?: Course;
+  // Self-referencing relation for parent course
+  @ManyToOne('Course', 'childCourses')
+  @JoinColumn({ name: 'parent_course_id' })
+  parentCourse?: Course;
 
-  // @OneToOne(() => Classes, (classes) => classes.courseId)
-  // classes?: Classes;
+  @OneToMany('Course', 'parentCourse')
+  childCourses?: Course[];
+
+  @OneToMany('Class', 'course')
+  classes?: Class[];
 }

@@ -1,5 +1,7 @@
-import { Column, Entity, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
-import { Class } from './Class';
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+
+// Use 'import type' for type-only imports to avoid circular dependency issues at runtime
+import type { Class } from './Class';
 
 @Entity({
   name: 'rooms',
@@ -35,6 +37,7 @@ export class Room {
   })
   carryoutRoom: boolean;
 
-  // @OneToOne(() => Classes, (classes) => classes.roomId)
-  // classes?: Classes;
+  // Use string-based relation to avoid circular dependency
+  @OneToMany('Class', 'room')
+  classes?: Class[];
 }
