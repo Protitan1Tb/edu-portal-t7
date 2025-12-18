@@ -10,6 +10,9 @@ import { AppDataSource, userRepo } from '@src/repos/data-source';
 
 import bcrypt from 'bcrypt';
 import { User } from '@src/repos/entities/User';
+import jwt, { JwtPayload } from 'jsonwebtoken';
+import { id } from 'zod/v4/locales';
+import { config } from 'node:process';
 
 export function hashPassword(plain: string): Promise<string> {
   const saltRounds = 12; // 10-12 là ổn
@@ -60,9 +63,12 @@ export const login = async (req: IReq, res: IRes) => {
 
   const ok = await verifyPassword(password as string, user.hashedPassword);
   if (!ok) return res.status(401).json({ message: 'Invalid credentials' });
+  const JWT_SECRET = process.env.JWT_SECRET!;
+  const token = jwt.sign({ id: user.id }, JWT_SECRET, { expiresIn: '24h' });
 
   return res.json({
     message: 'Login success',
+    token,
     user: { id: user.id, username: user.username, email: user.email, role: user.role },
   });
 };
