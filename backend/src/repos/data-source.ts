@@ -22,3 +22,13 @@ export const AppDataSource = new DataSource({
   subscribers: [],
   migrations: [],
 });
+
+export const userRepo = AppDataSource.getRepository(User);
+export const policyRepo = AppDataSource.getRepository(Policy);
+export const userPoliciesRepo = AppDataSource.getRepository(UserPolicies);
+export const classRepo = AppDataSource.getRepository(Class);
+export const courseRepo = AppDataSource.getRepository(Course);
+export const courseResultRepo = AppDataSource.getRepository(CourseResult);
+export const roomRepo = AppDataSource.getRepository(Room);
+export const semesterRepo = AppDataSource.getRepository(Semester);
+export const transactionRepo = AppDataSource.getRepository(Transaction);

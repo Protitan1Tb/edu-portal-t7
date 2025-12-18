@@ -3,8 +3,7 @@ import logger from 'jet-logger';
 
 import ENV from '@src/common/constants/ENV';
 import server from './server';
-import { AppDataSource } from './repos/data-source';
-import { User } from './repos/entities/User';
+import { AppDataSource, userRepo } from './repos/data-source';
 
 /******************************************************************************
                                 Constants
@@ -31,7 +30,7 @@ const start = async () => {
     });
 
     setTimeout(async () => {
-      const users = await AppDataSource.manager.find(User);
+      const users = await userRepo.find();
       logger.info(JSON.stringify(users, null, 2));
     }, 3000);
   } catch (error) {
