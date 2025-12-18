@@ -3,8 +3,9 @@ export default {
   Users: {
     Base: '/users',
     Get: '/all',
-    Add: '/add',
+    Register: '/register',
     Update: '/update',
     Delete: '/delete/:id',
   },
+  Policies: {},
 } as const;
