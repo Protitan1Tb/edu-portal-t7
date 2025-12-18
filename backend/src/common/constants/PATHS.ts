@@ -6,6 +6,7 @@ export default {
     Register: '/register',
     Update: '/update',
     Delete: '/delete/:id',
+    Login: '/login',
   },
   Policies: {},
 } as const;

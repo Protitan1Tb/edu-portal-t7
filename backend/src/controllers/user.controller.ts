@@ -6,9 +6,10 @@ import HTTP_STATUS_CODES from '@src/common/constants/HTTP_STATUS_CODES';
 import { IReq, IRes } from '../routes/common/types';
 import { parseReq } from '../routes/common/util';
 import { z } from 'zod';
-import { userRepo } from '@src/repos/data-source';
+import { AppDataSource, userRepo } from '@src/repos/data-source';
 
 import bcrypt from 'bcrypt';
+import { User } from '@src/repos/entities/User';
 
 export function hashPassword(plain: string): Promise<string> {
   const saltRounds = 12; // 10-12 là ổn
@@ -47,49 +48,25 @@ export const register = async (req: IReq, res: IRes) => {
   });
 };
 
-const roleSchema = z.enum(['lecturer', 'student', 'admin', 'accountant'], {
-  error: (iss) =>
-    iss.input === undefined
-      ? 'role is required'
-      : 'role must be one of: lecturer | student | admin | accountant',
-});
+// Login API:
+export const login = async (req: IReq, res: IRes) => {
+  const { username, password } = req.body;
 
-const usernameSchema = z
-  .string({
-    error: (iss) =>
-      iss.input === undefined ? 'username is required' : 'username must be a string',
-  })
-  .trim()
-  .regex(/^\d+$/, { error: 'username must contain digits only' })
-  .length(10, { error: 'username must be exactly 10 characters' });
+  const userRepo = AppDataSource.getRepository(User);
 
-const passwordSchema = z
-  .string({
-    error: (iss) =>
-      iss.input === undefined ? 'password is required' : 'password must be a string',
-  })
-  .min(6, { error: 'password must be at least 6 characters' })
-  .max(20, { error: 'password must be at most 20 characters' })
-  .refine((s) => /^[A-Za-z0-9]+$/.test(s), {
-    error: 'password can contain only letters and numbers',
-  })
-  .refine((s) => /[a-z]/.test(s), { error: 'password must include a lowercase letter' })
-  .refine((s) => /[A-Z]/.test(s), { error: 'password must include an uppercase letter' })
-  .refine((s) => /\d/.test(s), { error: 'password must include a number' });
+  const user = await userRepo.findOneBy({ username: username as string });
 
-const emailSchema = z
-  .string({
-    error: (iss) => (iss.input === undefined ? 'email is required' : 'email must be a string'),
-  })
-  .trim()
-  // z.email() là API v4 (top-level). pipe để validate sau khi trim
-  .pipe(z.email({ error: 'email is invalid' }));
+  if (!user) return res.status(401).json({ message: 'Invalid credentials' });
 
-export const registerSchema = z
-  .object({
-    username: usernameSchema,
-    password: passwordSchema,
-    email: emailSchema,
-    role: roleSchema,
-  })
-  .strict(); // optional: chặn field thừa
+  const ok = await verifyPassword(password as string, user.hashedPassword);
+  if (!ok) return res.status(401).json({ message: 'Invalid credentials' });
+
+  return res.json({
+    message: 'Login success',
+    user: { id: user.id, username: user.username, email: user.email, role: user.role },
+  });
+};
+
+//verify password:
+// eslint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-member-access
+export const verifyPassword = (plain: string, hash: string) => bcrypt.compare(plain, hash);
