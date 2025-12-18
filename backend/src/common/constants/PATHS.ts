@@ -8,5 +8,11 @@ export default {
     Delete: '/delete/:id',
     Login: '/login',
   },
+  Coures: {
+    Base: '/courses',
+    Create: '/create',
+    Update: '/update',
+    Delete: '/delete/:id',
+  },
   Policies: {},
 } as const;

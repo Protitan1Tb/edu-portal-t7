@@ -3,9 +3,10 @@ import { Router } from 'express';
 import PATHS from '@src/common/constants/PATHS';
 import * as UserController from '../controllers/user.controller';
 import { validateBody } from '@src/middleware/validateBody';
-import { loginSchema, registerSchema } from '@src/common/schema';
+import { createCourseSchema, loginSchema, registerSchema } from '@src/common/schema';
 import { checkTokenMiddleware } from '@src/middleware/check-token';
-
+import { Course } from '@src/repos/entities/Course';
+import * as CourseController from '../controllers/course.controller';
 /******************************************************************************
                                 Setup
 ******************************************************************************/
@@ -31,4 +32,16 @@ apiRouter.use(PATHS.Users.Base, userRouter);
                                 Export default
 ******************************************************************************/
 
+const courseRouter = Router();
+
+courseRouter.post(
+  PATHS.Coures.Create,
+  validateBody(createCourseSchema),
+  CourseController.createCourse,
+);
+courseRouter.put(PATHS.Coures.Update, CourseController.updateCourse);
+courseRouter.delete(PATHS.Coures.Delete, CourseController.deleteCourse);
+
+// Add CourseRouter
+apiRouter.use(PATHS.Coures.Base, courseRouter);
 export default apiRouter;

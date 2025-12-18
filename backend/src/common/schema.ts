@@ -66,3 +66,46 @@ export const loginSchema = z
       .min(1, { error: 'password is required' }),
   })
   .strict();
+
+export const createCourseSchema = z.object({
+  code: z
+    .string({
+      error: (iss) => (iss.input === undefined ? 'code is required' : 'code must be a string'),
+    })
+    .trim()
+    .regex(/^(?=.*[A-Z])(?=.*\d)[A-Z0-9]+$/, {
+      error:
+        'code must contain at least one uppercase letter and one digit, and no special characters',
+    })
+    .length(10, { error: 'code must be exactly 10 characters' }),
+  title: z
+    .string({
+      error: (iss) => (iss.input === undefined ? 'title is required' : 'title must be a string'),
+    })
+    .trim()
+    .regex(/^[A-Z\s]+$/, {
+      error: 'title must contain only uppercase letters (A-Z)',
+    })
+    .min(2, { error: 'title is too short' })
+    .max(100, { error: 'title is too long' }),
+  content: z
+    .string({
+      error: (iss) =>
+        iss.input === undefined ? 'content is required' : 'content must be a string',
+    })
+    .trim()
+    .regex(/^[A-Z0-9\s]+$/, {
+      error: 'content must contain only uppercase letters and digits',
+    })
+    .min(5, { error: 'content must be at least 5 characters long' }),
+  price: z.coerce
+    .number({
+      error: (iss) => (iss.input === undefined ? 'price is required' : 'price must be a number'),
+    })
+    .int('Price must be an integer') // Phải là số nguyên
+    .positive('Price must be positive') // Phải là số dương
+    // Kiểm tra 3 chữ số cuối là 0 (Số đó phải chia hết cho 1000)
+    .refine((val) => val % 1000 === 0, {
+      message: 'Price must end in 000 (e.g., 50000, 120000)',
+    }),
+});
