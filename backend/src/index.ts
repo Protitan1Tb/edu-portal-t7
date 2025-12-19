@@ -30,22 +30,22 @@ const start = async () => {
       }
     });
 
-    setTimeout(async () => {
-      const course = await courseRepo.find({
-        where: {
-          parentCourse: IsNull(),
-        },
-        relations: {
-          parentCourse: true,
-          childCourses: true,
-        },
-        select: {
-          code: true,
-          title: true,
-        },
-      });
-      logger.info(JSON.stringify(course, null, 2));
-    }, 3000);
+    // setTimeout(async () => {
+    //   const course = await courseRepo.find({
+    //     where: {
+    //       parentCourse: IsNull(),
+    //     },
+    //     relations: {
+    //       parentCourse: true,
+    //       childCourses: true,
+    //     },
+    //     select: {
+    //       code: true,
+    //       title: true,
+    //     },
+    //   });
+    //   logger.info(JSON.stringify(course, null, 2));
+    // }, 3000);
   } catch (error) {
     logger.err(error);
   }

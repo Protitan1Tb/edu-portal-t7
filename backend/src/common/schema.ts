@@ -115,3 +115,32 @@ export const createCourseSchema = z.object({
 });
 
 export const updateCourseSchema = createCourseSchema.partial();
+
+export const createRoomSchema = z.object({
+  code: z
+    .string({
+      error: (iss) => (iss.input === undefined ? 'code is required' : 'code must be a string'),
+    })
+    .trim()
+    .regex(/^(?=.*[A-Z])(?=.*\d)[A-Z0-9]+$/, {
+      error:
+        'code must contain at least one uppercase letter and one digit, and no special characters',
+    })
+    .length(10, { error: 'code must be exactly 10 characters' }),
+  block: z
+    .string({
+      error: (iss) => (iss.input === undefined ? 'block is required' : 'block must be a string'),
+    })
+    .trim()
+    .regex(/^[ABCD][0-5][0-2][0-9]$/, {
+      error: 'block must start with A/B/C/D followed by 3 digits (Hundreds <= 5, Tens <= 2)',
+    }),
+  numberOfSeats: z.coerce
+    .number({
+      error: (iss) =>
+        iss.input === undefined ? 'numberOfSeats is required' : 'numberOfSeats must be a number',
+    })
+    .int('numberOfSeats must be an integer') // Phải là số nguyên
+    .positive('numberOfSeats must be positive') // Phải là số dương
+    .max(60, 'numberOfSeats must be less than or equal to 60'),
+});

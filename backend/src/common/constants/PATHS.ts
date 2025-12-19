@@ -15,5 +15,12 @@ export default {
     Delete: '/delete/:id',
     Get: '/all',
   },
+  Rooms: {
+    Base: '/rooms',
+    Create: '/create',
+    Update: '/update/:id',
+    Delete: '/delete/:id',
+    Get: '/all',
+  },
   Policies: {},
 } as const;
