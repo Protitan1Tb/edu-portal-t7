@@ -38,3 +38,17 @@ export const updateRoom = async (req: IReq, res: IRes) => {
     return res.status(500).json({ message: 'error during sever update' });
   }
 };
+
+export const deleteRoom = async (req: IReq, res: IRes) => {
+  try {
+    const { id } = req.params;
+    const roomExist = await roomRepo.findOneBy({ id: Number(id) });
+    if (!roomExist) {
+      return res.status(404).json({ message: 'The room not found' });
+    }
+    await roomRepo.remove(roomExist);
+    return res.json({ message: 'Delete course successfully' });
+  } catch (error) {
+    return res.status(500).json({ message: 'error during sever delete' });
+  }
+};
