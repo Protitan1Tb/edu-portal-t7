@@ -52,3 +52,12 @@ export const deleteRoom = async (req: IReq, res: IRes) => {
     return res.status(500).json({ message: 'error during sever delete' });
   }
 };
+
+export const getListRoom = async (req: IReq, res: IRes) => {
+  try {
+    const courses = await roomRepo.find();
+    return res.json({ data: courses });
+  } catch (error) {
+    return res.status(500).json({ message: 'error during sever get list course' });
+  }
+};

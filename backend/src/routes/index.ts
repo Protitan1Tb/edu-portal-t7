@@ -64,7 +64,7 @@ const roomRouter = Router();
 roomRouter.post(PATHS.Rooms.Create, validateBody(createRoomSchema), RoomController.createRoom);
 roomRouter.put(PATHS.Rooms.Update, validateBody(updateRoomSchema), RoomController.updateRoom);
 roomRouter.delete(PATHS.Rooms.Delete, RoomController.deleteRoom);
-roomRouter.get(PATHS.Rooms.Get, CourseController.getListCourse);
+roomRouter.get(PATHS.Rooms.Get, RoomController.getListRoom);
 
 // Add RoomRouter
 apiRouter.use(PATHS.Rooms.Base, roomRouter);
