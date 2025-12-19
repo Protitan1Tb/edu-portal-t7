@@ -3,7 +3,12 @@ import { Router } from 'express';
 import PATHS from '@src/common/constants/PATHS';
 import * as UserController from '../controllers/user.controller';
 import { validateBody } from '@src/middleware/validateBody';
-import { createCourseSchema, loginSchema, registerSchema } from '@src/common/schema';
+import {
+  createCourseSchema,
+  loginSchema,
+  registerSchema,
+  updateCourseSchema,
+} from '@src/common/schema';
 import { checkTokenMiddleware } from '@src/middleware/check-token';
 import { Course } from '@src/repos/entities/Course';
 import * as CourseController from '../controllers/course.controller';
@@ -39,7 +44,11 @@ courseRouter.post(
   validateBody(createCourseSchema),
   CourseController.createCourse,
 );
-courseRouter.put(PATHS.Coures.Update, CourseController.updateCourse);
+courseRouter.put(
+  PATHS.Coures.Update,
+  validateBody(updateCourseSchema),
+  CourseController.updateCourse,
+);
 courseRouter.delete(PATHS.Coures.Delete, CourseController.deleteCourse);
 
 // Add CourseRouter

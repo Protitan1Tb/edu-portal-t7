@@ -109,3 +109,5 @@ export const createCourseSchema = z.object({
       message: 'Price must end in 000 (e.g., 50000, 120000)',
     }),
 });
+
+export const updateCourseSchema = createCourseSchema.partial();
