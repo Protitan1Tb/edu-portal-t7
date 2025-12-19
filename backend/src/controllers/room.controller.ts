@@ -15,3 +15,26 @@ export const createRoom = async (req: IReq, res: IRes) => {
     message: 'Course created successfully',
   });
 };
+
+export const updateRoom = async (req: IReq, res: IRes) => {
+  try {
+    const { id } = req.params;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const body = req.body as Record<string, any>;
+
+    const roomExist = await roomRepo.findOneBy({ id: Number(id) });
+    if (!roomExist) {
+      return res.status(404).json({ message: 'Room not found' });
+    }
+
+    Object.assign(roomExist, body);
+
+    const savedRoom = await roomRepo.save(roomExist);
+    return res.json({
+      message: 'Update room successfully',
+      data: savedRoom,
+    });
+  } catch (error) {
+    return res.status(500).json({ message: 'error during sever update' });
+  }
+};

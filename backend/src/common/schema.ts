@@ -144,3 +144,4 @@ export const createRoomSchema = z.object({
     .positive('numberOfSeats must be positive') // Phải là số dương
     .max(60, 'numberOfSeats must be less than or equal to 60'),
 });
+export const updateRoomSchema = createRoomSchema.partial();

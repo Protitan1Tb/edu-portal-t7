@@ -9,11 +9,13 @@ import {
   loginSchema,
   registerSchema,
   updateCourseSchema,
+  updateRoomSchema,
 } from '@src/common/schema';
 import { checkTokenMiddleware } from '@src/middleware/check-token';
 import { Course } from '@src/repos/entities/Course';
 import * as CourseController from '../controllers/course.controller';
 import * as RoomController from '../controllers/room.controller';
+import { Room } from '@src/repos/entities/Room';
 /******************************************************************************
                                 Setup
 ******************************************************************************/
@@ -60,7 +62,7 @@ apiRouter.use(PATHS.Coures.Base, courseRouter);
 const roomRouter = Router();
 
 roomRouter.post(PATHS.Rooms.Create, validateBody(createRoomSchema), RoomController.createRoom);
-roomRouter.put(PATHS.Rooms.Update, validateBody(updateCourseSchema), CourseController.updateCourse);
+roomRouter.put(PATHS.Rooms.Update, validateBody(updateRoomSchema), RoomController.updateRoom);
 roomRouter.delete(PATHS.Rooms.Delete, CourseController.deleteCourse);
 roomRouter.get(PATHS.Rooms.Get, CourseController.getListCourse);
 
