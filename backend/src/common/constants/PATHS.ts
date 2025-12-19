@@ -11,8 +11,9 @@ export default {
   Coures: {
     Base: '/courses',
     Create: '/create',
-    Update: '/update',
+    Update: '/update/:id',
     Delete: '/delete/:id',
+    Get: '/all',
   },
   Policies: {},
 } as const;

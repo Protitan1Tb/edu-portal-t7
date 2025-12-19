@@ -3,7 +3,8 @@ import logger from 'jet-logger';
 
 import ENV from '@src/common/constants/ENV';
 import server from './server';
-import { AppDataSource, userRepo } from './repos/data-source';
+import { AppDataSource, courseRepo, userRepo } from './repos/data-source';
+import { IsNull } from 'typeorm';
 
 /******************************************************************************
                                 Constants
@@ -30,8 +31,20 @@ const start = async () => {
     });
 
     setTimeout(async () => {
-      const users = await userRepo.find();
-      logger.info(JSON.stringify(users, null, 2));
+      const course = await courseRepo.find({
+        where: {
+          parentCourse: IsNull(),
+        },
+        relations: {
+          parentCourse: true,
+          childCourses: true,
+        },
+        select: {
+          code: true,
+          title: true,
+        },
+      });
+      logger.info(JSON.stringify(course, null, 2));
     }, 3000);
   } catch (error) {
     logger.err(error);

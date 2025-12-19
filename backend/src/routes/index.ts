@@ -50,6 +50,7 @@ courseRouter.put(
   CourseController.updateCourse,
 );
 courseRouter.delete(PATHS.Coures.Delete, CourseController.deleteCourse);
+courseRouter.get(PATHS.Coures.Get, CourseController.getListCourse);
 
 // Add CourseRouter
 apiRouter.use(PATHS.Coures.Base, courseRouter);

@@ -108,6 +108,10 @@ export const createCourseSchema = z.object({
     .refine((val) => val % 1000 === 0, {
       message: 'Price must end in 000 (e.g., 50000, 120000)',
     }),
+  parentCourseId: z
+    .int('Parent Course  be an integer') // Phải là số nguyên
+    .positive('Parent Course  be positive')
+    .optional(), // Phải là số dương
 });
 
 export const updateCourseSchema = createCourseSchema.partial();
