@@ -48,10 +48,11 @@ export class User {
 
   @Column({
     name: 'forget_password_token',
+    unique: true,
     nullable: true,
     type: 'varchar',
   })
-  forgetPasswordToken?: string;
+  forgetPasswordToken?: string | null;
 
   // Relations use arrow functions to avoid circular dependency issues
   // The arrow function defers resolution until runtime when all modules are loaded

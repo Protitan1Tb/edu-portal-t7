@@ -1,12 +1,17 @@
 export default {
   Base: '/api',
+  Auth: {
+    Base: '/auth',
+    forgetPassword: '/forget-password',
+    resetPassword: '/reset-password',
+    login: '/login',
+    register: '/register',
+  },
   Users: {
     Base: '/users',
     Get: '/all',
-    Register: '/register',
     Update: '/update',
     Delete: '/delete/:id',
-    Login: '/login',
   },
   Coures: {
     Base: '/courses',

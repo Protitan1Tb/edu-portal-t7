@@ -38,12 +38,19 @@ const emailSchema = z
   // z.email() là API v4 (top-level). pipe để validate sau khi trim
   .pipe(z.email({ error: 'email is invalid' }));
 
+const forget_password_token = z
+  .string()
+  .trim()
+  .optional() // Cho phép không gửi trường này lên
+  .nullable(); // Cho phép giá trị null
+
 export const registerSchema = z
   .object({
     username: usernameSchema,
     password: passwordSchema,
     email: emailSchema,
     role: roleSchema,
+    forget_password_token: forget_password_token,
   })
   .strict(); // optional: chặn field thừa
 
@@ -66,6 +73,33 @@ export const loginSchema = z
       .min(1, { error: 'password is required' }),
   })
   .strict();
+
+export const forgetPasswordSchema = z.object({
+  email: z
+    .string({
+      error: (iss) => (iss.input === undefined ? 'email is required' : 'email must be a string'),
+    })
+    .trim()
+    // z.email() là API v4 (top-level). pipe để validate sau khi trim
+    .pipe(z.email({ error: 'email is invalid' })),
+});
+
+export const resetPasswordSchema = z.object({
+  token: z.string().min(1, 'The token code is required.'),
+  newPassword: z
+    .string({
+      error: (iss) =>
+        iss.input === undefined ? 'password is required' : 'password must be a string',
+    })
+    .min(6, { error: 'password must be at least 6 characters' })
+    .max(20, { error: 'password must be at most 20 characters' })
+    .refine((s) => /^[A-Za-z0-9]+$/.test(s), {
+      error: 'password can contain only letters and numbers',
+    })
+    .refine((s) => /[a-z]/.test(s), { error: 'password must include a lowercase letter' })
+    .refine((s) => /[A-Z]/.test(s), { error: 'password must include an uppercase letter' })
+    .refine((s) => /\d/.test(s), { error: 'password must include a number' }),
+});
 
 export const createCourseSchema = z.object({
   code: z
