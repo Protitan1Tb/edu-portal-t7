@@ -1,3 +1,4 @@
+import { UserRole } from '@src/repos/entities/User';
 import { z } from 'zod';
 
 const roleSchema = z.enum(['lecturer', 'student', 'admin', 'accountant'], {
@@ -179,3 +180,7 @@ export const createRoomSchema = z.object({
     .max(60, 'numberOfSeats must be less than or equal to 60'),
 });
 export const updateRoomSchema = createRoomSchema.partial();
+
+export const getListUserSchema = z.object({
+  role: z.enum(Object.values(UserRole)).optional(),
+});
