@@ -14,6 +14,6 @@ classRouter.post(
 
 classRouter.get(
   PATHS.Classes.Get,
-  validateSchema(EFromDataType.Body, GetListClassSchema),
+  validateSchema(EFromDataType.Query, GetListClassSchema),
   ClassController.getListClasses,
 );
