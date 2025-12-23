@@ -3,6 +3,7 @@ import { Semester } from '@src/repos/entities/Semester';
 import { IReq, IRes } from '@src/routes/common/types';
 
 export const createClass = async (req: IReq, res: IRes) => {
+  console.log(req.user);
   const data = req.body;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const payload: Record<string, any> = {
