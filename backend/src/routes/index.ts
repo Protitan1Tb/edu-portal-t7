@@ -11,7 +11,7 @@ const apiRouter = Router();
 
 apiRouter.use(PATHS.Auth.Base, authRouter);
 
-apiRouter.use(PATHS.Coures.Base, courseRouter);
+apiRouter.use(PATHS.Coures.Base, checkTokenMiddleware, courseRouter);
 
 apiRouter.use(PATHS.Rooms.Base, roomRouter);
 
