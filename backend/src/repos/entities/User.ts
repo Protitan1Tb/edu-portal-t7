@@ -5,10 +5,11 @@ import type { UserPolicy } from './UserPolicy';
 import type { Transaction } from './Transaction';
 import type { Class } from './Class';
 import type { CourseResult } from './CourseResult';
+import { StudentClass } from './StudentClass';
 
 export enum UserRole {
-  STUDENT = 'STUDENT',
-  LECTURER = 'LECTURER',
+  student = 'student',
+  lecturer = 'lecturer',
 }
 
 @Entity({
@@ -34,7 +35,7 @@ export class User {
 
   @Column({
     enum: UserRole,
-    default: UserRole.STUDENT,
+    default: UserRole.student,
     type: 'enum',
   })
   role: UserRole;
@@ -62,8 +63,8 @@ export class User {
   @OneToMany('Transaction', 'user')
   transactions?: Transaction[];
 
-  @OneToMany('Class', 'student')
-  classes?: Class[];
+  @OneToMany('StudentClass', 'student')
+  studentClasses?: StudentClass[];
 
   @OneToMany('Class', 'lecturer')
   lecturedClasses?: Class[];

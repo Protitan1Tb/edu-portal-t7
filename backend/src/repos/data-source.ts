@@ -8,6 +8,7 @@ import { CourseResult } from './entities/CourseResult';
 import { Room } from './entities/Room';
 import { Semester } from './entities/Semester';
 import { Transaction } from './entities/Transaction';
+import { StudentClass } from './entities/StudentClass';
 
 export const AppDataSource = new DataSource({
   type: 'postgres',
@@ -15,10 +16,21 @@ export const AppDataSource = new DataSource({
   port: parseInt(process.env.DB_PORT ?? '5432'),
   username: process.env.DB_USERNAME,
   password: process.env.DB_PASSWORD,
-  database: process.env.DB_DATABASE,
+  database: process.env.DB_NAME,
   synchronize: false, // dong bo giữa entity -> real DB
   logging: true,
-  entities: [User, Policy, UserPolicy, Class, Course, CourseResult, Room, Semester, Transaction],
+  entities: [
+    User,
+    Policy,
+    UserPolicy,
+    Class,
+    Course,
+    CourseResult,
+    Room,
+    Semester,
+    Transaction,
+    StudentClass,
+  ],
   subscribers: [],
   migrations: [],
 });

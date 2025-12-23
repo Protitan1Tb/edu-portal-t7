@@ -1,3 +1,5 @@
+import { Class } from '@src/repos/entities/Class';
+
 export default {
   Base: '/api',
   Auth: {
@@ -22,6 +24,13 @@ export default {
   },
   Rooms: {
     Base: '/rooms',
+    Create: '/create',
+    Update: '/update/:id',
+    Delete: '/delete/:id',
+    Get: '/all',
+  },
+  Classes: {
+    Base: '/classes',
     Create: '/create',
     Update: '/update/:id',
     Delete: '/delete/:id',

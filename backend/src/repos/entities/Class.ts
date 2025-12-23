@@ -1,10 +1,11 @@
-import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 
 // Use 'import type' for type-only imports to avoid circular dependency issues at runtime
 import type { Semester } from './Semester';
 import type { User } from './User';
 import type { Course } from './Course';
 import type { Room } from './Room';
+import { StudentClass } from './StudentClass';
 
 @Entity({
   name: 'classes',
@@ -12,13 +13,6 @@ import type { Room } from './Room';
 export class Class {
   @PrimaryGeneratedColumn()
   id: number;
-
-  @Column({
-    name: 'student_id',
-    nullable: false,
-    type: 'integer',
-  })
-  studentId: number;
 
   @Column({
     name: 'lecturer_id',
@@ -77,9 +71,8 @@ export class Class {
   @JoinColumn({ name: 'lecturer_id' })
   lecturer?: User;
 
-  @ManyToOne('User', 'classes')
-  @JoinColumn({ name: 'student_id' })
-  student?: User;
+  @OneToMany('StudentClass', 'class')
+  classStudents?: StudentClass[];
 
   @ManyToOne('Course', 'classes')
   @JoinColumn({ name: 'course_id' })

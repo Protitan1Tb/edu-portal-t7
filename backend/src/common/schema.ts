@@ -118,11 +118,11 @@ export const createCourseSchema = z.object({
       error: (iss) => (iss.input === undefined ? 'title is required' : 'title must be a string'),
     })
     .trim()
-    .regex(/^[A-Z\s]+$/, {
-      error: 'title must contain only uppercase letters (A-Z)',
+    .regex(/^[\p{Lu}][\p{L}\s]+$/u, {
+      message:
+        'Nội dung phải bắt đầu bằng chữ hoa, chỉ chứa chữ cái (Tiếng Việt/Anh) và khoảng trắng',
     })
-    .min(2, { error: 'title is too short' })
-    .max(100, { error: 'title is too long' }),
+    .min(5, 'Nội dung quá ngắn'),
   content: z
     .string({
       error: (iss) =>
@@ -157,19 +157,16 @@ export const createRoomSchema = z.object({
       error: (iss) => (iss.input === undefined ? 'code is required' : 'code must be a string'),
     })
     .trim()
-    .regex(/^(?=.*[A-Z])(?=.*\d)[A-Z0-9]+$/, {
-      error:
-        'code must contain at least one uppercase letter and one digit, and no special characters',
-    })
-    .length(10, { error: 'code must be exactly 10 characters' }),
+    .regex(/^[ABCD][0-5][0-2][0-9]$/, {
+      error: 'block must start with A/B/C/D followed by 3 digits (Hundreds <= 5, Tens <= 2)',
+    }),
   block: z
     .string({
       error: (iss) => (iss.input === undefined ? 'block is required' : 'block must be a string'),
     })
     .trim()
-    .regex(/^[ABCD][0-5][0-2][0-9]$/, {
-      error: 'block must start with A/B/C/D followed by 3 digits (Hundreds <= 5, Tens <= 2)',
-    }),
+    .length(1, { message: 'Must be exactly 1 character long' })
+    .regex(/^[A-Z]$/, { message: 'Must be a single uppercase letter (A-Z)' }),
   numberOfSeats: z.coerce
     .number({
       error: (iss) =>
@@ -183,4 +180,25 @@ export const updateRoomSchema = createRoomSchema.partial();
 
 export const getListUserSchema = z.object({
   role: z.enum(Object.values(UserRole)).optional(),
+});
+
+export const CreateClassSchema = z
+  .object({
+    course_id: z.number().int().positive(),
+    lecturer_id: z.number().int().positive(),
+    room_id: z.number().int().positive(),
+    semester_id: z.number().int().positive(),
+
+    count: z.number().int().min(15, 'Sĩ số lớp phải ít nhất là 15'),
+
+    from_session: z.number().int().min(1).max(12, 'Tiết học phải từ 1 đến 12'),
+    to_session: z.number().int().min(1).max(12, 'Tiết học phải từ 1 đến 12'),
+  })
+  .refine((data) => data.from_session < data.to_session, {
+    message: 'Tiết kết thúc phải lớn hơn tiết bắt đầu ',
+    path: ['to_session'],
+  });
+
+export const GetListClassSchema = z.object({
+  semester_id: z.coerce.number().int().positive().optional(),
 });

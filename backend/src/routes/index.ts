@@ -5,6 +5,7 @@ import { authRouter } from './auth.route';
 import { courseRouter } from './course.route';
 import { roomRouter } from './room.route';
 import { userRouter } from './user.route';
+import { classRouter } from './class.route';
 
 const apiRouter = Router();
 
@@ -15,4 +16,6 @@ apiRouter.use(PATHS.Coures.Base, courseRouter);
 apiRouter.use(PATHS.Rooms.Base, roomRouter);
 
 apiRouter.use(PATHS.Users.Base, userRouter);
+
+apiRouter.use(PATHS.Classes.Base, classRouter);
 export default apiRouter;
