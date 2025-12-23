@@ -13,9 +13,9 @@ apiRouter.use(PATHS.Auth.Base, authRouter);
 
 apiRouter.use(PATHS.Coures.Base, checkTokenMiddleware, courseRouter);
 
-apiRouter.use(PATHS.Rooms.Base, roomRouter);
+apiRouter.use(PATHS.Rooms.Base, checkTokenMiddleware, roomRouter);
 
-apiRouter.use(PATHS.Users.Base, userRouter);
+apiRouter.use(PATHS.Users.Base, checkTokenMiddleware, userRouter);
 
-apiRouter.use(PATHS.Classes.Base, classRouter);
+apiRouter.use(PATHS.Classes.Base, checkTokenMiddleware, classRouter);
 export default apiRouter;
