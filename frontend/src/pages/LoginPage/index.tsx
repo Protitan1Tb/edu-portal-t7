@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { authService } from "../../services/api";
 import { useAuthStore } from "../../stores/useAuthStore";
 import "./LoginPage.css";
+import { authService } from "../../services/auth.service";
 
 type Role = "student" | "academic" | "finance";
 
@@ -95,6 +95,15 @@ export default function LoginPage() {
 
     try {
       const response = await authService.login({ username, password });
+
+      const user = response.user;
+
+      // check role is valid
+      if (user.role !== selectedRole) {
+        setError("Vai trò không hợp lệ");
+        return;
+      }
+
       setAuth(response.token, response.user);
       navigate("/");
     } catch (err: unknown) {
@@ -107,11 +116,6 @@ export default function LoginPage() {
     } finally {
       setIsLoading(false);
     }
-  };
-
-  const handleDemoAccount = () => {
-    setUsername("2100001234");
-    setPassword("Demo@123");
   };
 
   return (
@@ -198,25 +202,12 @@ export default function LoginPage() {
                   <input
                     type="text"
                     id="username"
+                    name="username"
                     placeholder="Nhập tên đăng nhập"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     required
                   />
-                  <button type="button" className="input-action" tabIndex={-1}>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      className="size-5"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M4.848 2.771A49.144 49.144 0 0112 2.25c2.43 0 4.817.178 7.152.52 1.978.292 3.348 2.024 3.348 3.97v6.02c0 1.946-1.37 3.678-3.348 3.97a48.901 48.901 0 01-3.476.383.39.39 0 00-.297.17l-2.755 4.133a.75.75 0 01-1.248 0l-2.755-4.133a.39.39 0 00-.297-.17 48.9 48.9 0 01-3.476-.384c-1.978-.29-3.348-2.024-3.348-3.97V6.741c0-1.946 1.37-3.68 3.348-3.97zM6.75 8.25a.75.75 0 01.75-.75h9a.75.75 0 010 1.5h-9a.75.75 0 01-.75-.75zm.75 2.25a.75.75 0 000 1.5H12a.75.75 0 000-1.5H7.5z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                  </button>
                 </div>
               </div>
 
@@ -240,6 +231,7 @@ export default function LoginPage() {
                   <input
                     type={showPassword ? "text" : "password"}
                     id="password"
+                    name="password"
                     placeholder="Nhập mật khẩu"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -271,14 +263,6 @@ export default function LoginPage() {
 
               <button type="submit" className="submit-btn" disabled={isLoading}>
                 {isLoading ? "Đang đăng nhập..." : "Đăng nhập ngay"}
-              </button>
-
-              <button
-                type="button"
-                className="demo-link"
-                onClick={handleDemoAccount}
-              >
-                🎉 Xem tài khoản demo
               </button>
             </form>
           </div>

@@ -1,0 +1,97 @@
+import api from "./api";
+
+// Reusable entity types
+export interface CourseInfo {
+  id: number;
+  code: string;
+  title: string;
+  content: string;
+  parentCourseId: number | null;
+  price: number;
+}
+
+export interface UserInfo {
+  id: number;
+  username: string;
+  email: string;
+  role: "student" | "lecturer";
+}
+
+export interface RoomInfo {
+  id: number;
+  code: string;
+  block: string;
+  numberOfSeats: number;
+  carryoutRoom: boolean;
+}
+
+export interface SemesterInfo {
+  id: number;
+  name: string;
+  fromYear: number;
+  toYear: number;
+}
+
+// Request types
+export interface CreateClassRequest {
+  course_id: number;
+  lecturer_id: number;
+  room_id: number;
+  semester_id: number;
+  count: number;
+  from_session: number;
+  to_session: number;
+}
+
+export interface GetListClassParams {
+  semester_id?: number;
+}
+
+// Response types
+export interface ClassItem {
+  id: number;
+  courseId: number;
+  lecturerId: number;
+  roomId: number;
+  semesterId: number;
+  count: number;
+  fromSession: number;
+  toSession: number;
+  course?: CourseInfo;
+  lecturer?: UserInfo;
+  room?: RoomInfo;
+  semester?: SemesterInfo;
+  currentRegisteredStudents: number;
+}
+
+export interface CreateClassResponse {
+  message: string;
+  data: ClassItem;
+}
+
+export interface GetListClassResponse {
+  message: string;
+  count: number;
+  data: ClassItem[];
+}
+
+export const classService = {
+  createClass: async (
+    data: CreateClassRequest
+  ): Promise<CreateClassResponse> => {
+    const response = await api.post<CreateClassResponse>(
+      "/classes/create",
+      data
+    );
+    return response.data;
+  },
+
+  getListClasses: async (
+    params?: GetListClassParams
+  ): Promise<GetListClassResponse> => {
+    const response = await api.get<GetListClassResponse>("/classes/all", {
+      params
+    });
+    return response.data;
+  }
+};

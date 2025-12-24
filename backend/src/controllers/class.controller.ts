@@ -1,9 +1,12 @@
 import { classRepo, courseRepo, studentClassRepo } from '@src/repos/data-source';
+import { Course } from '@src/repos/entities/Course';
+import { Room } from '@src/repos/entities/Room';
 import { Semester } from '@src/repos/entities/Semester';
+import { User } from '@src/repos/entities/User';
 import { IReq, IRes } from '@src/routes/common/types';
+import { In } from 'typeorm';
 
 export const createClass = async (req: IReq, res: IRes) => {
-  console.log(req.user);
   const data = req.body;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const payload: Record<string, any> = {
@@ -23,6 +26,28 @@ export const createClass = async (req: IReq, res: IRes) => {
   });
 };
 
+export interface ClassItem {
+  id: number;
+  courseId: number;
+  lecturerId: number;
+  roomId: number;
+  semesterId: number;
+  count: number;
+  fromSession: number;
+  toSession: number;
+  course?: Course;
+  lecturer?: User;
+  room?: Room;
+  semester?: Semester;
+  currentRegisteredStudents: number;
+}
+
+export interface GetListClassesResponse {
+  message: string;
+  count: number;
+  data: ClassItem[];
+}
+
 export const getListClasses = async (req: IReq, res: IRes) => {
   try {
     const { semester_id } = req.query;
@@ -31,12 +56,40 @@ export const getListClasses = async (req: IReq, res: IRes) => {
       where: { semester: semester_id as Semester },
       select: ['id', 'courseId', 'lecturerId', 'roomId', 'count', 'fromSession', 'toSession'],
       order: { id: 'DESC' },
+      relations: {
+        course: true,
+        lecturer: true,
+        room: true,
+        semester: true,
+      },
     });
+
+    // load student_class and count number of current registered students
+    const currentRegisteredStudents = await studentClassRepo.find({
+      where: { classId: In(classes.map((c) => c.id)) },
+    });
+
+    const classItems: ClassItem[] = classes.map((c) => ({
+      id: c.id,
+      courseId: c.courseId,
+      lecturerId: c.lecturerId,
+      roomId: c.roomId,
+      semesterId: c.semesterId,
+      count: c.count,
+      fromSession: c.fromSession,
+      toSession: c.toSession,
+      course: c.course,
+      lecturer: c.lecturer,
+      room: c.room,
+      semester: c.semester,
+      currentRegisteredStudents:
+        currentRegisteredStudents.filter((sc) => sc.classId === c.id)?.length || 0,
+    }));
 
     return res.json({
       message: 'Lấy danh sách thành công',
       count: classes.length,
-      data: classes,
+      data: classItems,
     });
   } catch (error) {
     return res.status(500).json({ message: 'Internal Server Error' });

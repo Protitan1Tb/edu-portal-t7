@@ -11,6 +11,7 @@ import ENV from '@src/common/constants/ENV';
 import HTTP_STATUS_CODES, { HttpStatusCodes } from '@src/common/constants/HTTP_STATUS_CODES';
 import { RouteError } from '@src/common/util/route-errors';
 import { NODE_ENVS } from '@src/common/constants';
+import cors from 'cors';
 
 /******************************************************************************
                                 Setup
@@ -19,6 +20,9 @@ import { NODE_ENVS } from '@src/common/constants';
 const app = express();
 
 // **** Middleware **** //
+
+// CORS
+app.use(cors());
 
 // Basic middleware
 app.use(express.json());
