@@ -9,8 +9,7 @@ const DEFAULT_FILTERS: ClassFilters = {
   search: "",
   department: "",
   lecturer: "",
-  status: "",
-  sessionTime: ""
+  status: ""
 };
 
 interface UseClassFiltersResult {
@@ -72,25 +71,6 @@ export function useClassFilters(
           (c) => c.status === filters.status
         );
         if (!hasStatus) return false;
-      }
-
-      // Session time filter
-      if (filters.sessionTime) {
-        const hasSessionTime = course.classes.some((c) => {
-          const fromSession = c.schedule.fromSession;
-          if (filters.sessionTime === "morning" && fromSession <= 2)
-            return true;
-          if (
-            filters.sessionTime === "afternoon" &&
-            fromSession >= 3 &&
-            fromSession <= 4
-          )
-            return true;
-          if (filters.sessionTime === "evening" && fromSession >= 5)
-            return true;
-          return false;
-        });
-        if (!hasSessionTime) return false;
       }
 
       return true;

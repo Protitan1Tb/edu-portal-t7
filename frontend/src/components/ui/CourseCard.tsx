@@ -26,7 +26,7 @@ export function CourseCard({
       <div className="course-header">
         <div className="course-meta">
           <span className="course-code">{course.code}</span>
-          <Badge variant="primary">
+          <Badge variant="primary" size="sm">
             {TYPE_LABELS[course.type]} • {course.credits} TC
           </Badge>
           <span className="course-class-count">{classCount} lớp</span>

@@ -142,7 +142,7 @@
 }
 
 .filter-grid {
-  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4;
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4;
 }
 
 .filter-group {
@@ -443,4 +443,3 @@
     @apply px-3 py-2 text-xs whitespace-nowrap;
   }
 }
-

@@ -33,8 +33,9 @@ export default function DashboardPage() {
     useClassRegistration();
 
   // Extract filter options from data
-  const lecturers = useMemo(() => extractLecturers(courses), [courses]);
   const departments = useMemo(() => extractDepartments(courses), [courses]);
+
+  console.log("coursesByType: ", coursesByType);
 
   // Get courses for current type
   const currentCourses = coursesByType[activeCourseType];
@@ -67,7 +68,6 @@ export default function DashboardPage() {
           filters={filters}
           onFilterChange={setFilter}
           departments={departments}
-          lecturers={lecturers}
         />
 
         {/* Course List Section */}

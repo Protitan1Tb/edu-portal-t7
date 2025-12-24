@@ -27,10 +27,14 @@ export function Badge({
 }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center font-medium rounded-full ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+      className={`inline-flex items-center font-medium rounded-full whitespace-nowrap ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+      style={{
+        display: "inline-flex",
+        padding: size === "md" ? "0.25rem 0.75rem" : "0.125rem 0.5rem",
+        fontSize: size === "md" ? "0.875rem" : "0.75rem"
+      }}
     >
       {children}
     </span>
   );
 }
-

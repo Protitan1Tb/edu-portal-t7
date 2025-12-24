@@ -15,11 +15,18 @@ interface ClassOptionProps {
 
 function getSessionTime(session: number, type: "start" | "end"): string {
   const times: Record<number, { start: string; end: string }> = {
-    1: { start: "07:30", end: "09:30" },
-    2: { start: "09:30", end: "11:30" },
-    3: { start: "13:30", end: "15:30" },
-    4: { start: "15:30", end: "17:30" },
-    5: { start: "18:00", end: "20:00" }
+    1: { start: "07:00", end: "07:45" },
+    2: { start: "07:50", end: "08:35" },
+    3: { start: "08:40", end: "09:25" },
+    4: { start: "09:35", end: "10:20" },
+    5: { start: "10:25", end: "11:10" },
+    6: { start: "11:15", end: "12:00" },
+    7: { start: "12:30", end: "13:15" },
+    8: { start: "13:20", end: "14:05" },
+    9: { start: "14:10", end: "14:55" },
+    10: { start: "15:05", end: "15:50" },
+    11: { start: "15:55", end: "16:40" },
+    12: { start: "16:45", end: "17:30" }
   };
   return times[session]?.[type] || "00:00";
 }
@@ -31,14 +38,11 @@ export function ClassOption({
 }: ClassOptionProps) {
   const { schedule, room, currentStudents, maxStudents, status } = classInfo;
 
-  const dayNames = schedule.days
-    .map((d) => WEEKDAY_NAMES[d] || `Thứ ${d}`)
-    .join(", ");
+  const dayName = WEEKDAY_NAMES[schedule.day] || `Thứ ${schedule.day}`;
   const timeRange = `${getSessionTime(
     schedule.fromSession,
     "start"
   )} - ${getSessionTime(schedule.toSession, "end")}`;
-  const availableSlots = maxStudents - currentStudents;
   const isFull = status === "full";
   const locationName = `Toà nhà ${room.block} - Phòng ${room.code.replace(
     room.block,
@@ -78,7 +82,7 @@ export function ClassOption({
           <div className="class-info-text">
             <span className="info-label">Thời gian</span>
             <span className="info-value">
-              {dayNames}
+              {dayName} | Tiết {schedule.fromSession}-{schedule.toSession}
               <br />
               {timeRange}
             </span>

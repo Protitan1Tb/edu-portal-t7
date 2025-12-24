@@ -1,6 +1,8 @@
 import { FunnelIcon } from "./Icons";
 import { Select } from "./Select";
-import type { ClassFilters, ClassStatus, SessionTime } from "../../types/class";
+import type { ClassFilters, ClassStatus } from "../../types/class";
+import { useEffect, useState } from "react";
+import { userService, type UserItem } from "../../services/user.service";
 
 interface FilterPanelProps {
   filters: ClassFilters;
@@ -9,7 +11,6 @@ interface FilterPanelProps {
     value: ClassFilters[K]
   ) => void;
   departments: string[];
-  lecturers: { id: number; name: string }[];
 }
 
 const STATUS_OPTIONS = [
@@ -17,23 +18,20 @@ const STATUS_OPTIONS = [
   { value: "full", label: "Đã đầy" }
 ];
 
-const SESSION_OPTIONS = [
-  { value: "morning", label: "Buổi sáng" },
-  { value: "afternoon", label: "Buổi chiều" },
-  { value: "evening", label: "Buổi tối" }
-];
-
 export function FilterPanel({
   filters,
   onFilterChange,
-  departments,
-  lecturers
+  departments
 }: FilterPanelProps) {
   const departmentOptions = departments.map((d) => ({ value: d, label: d }));
-  const lecturerOptions = lecturers.map((l) => ({
-    value: String(l.id),
-    label: l.name
-  }));
+  const [teachers, setTeachers] = useState<UserItem[]>([]);
+
+  // load teachers by user.service.getListUsers
+  useEffect(() => {
+    userService.getListUsers({ role: "lecturer" }).then((res) => {
+      setTeachers(res.data);
+    });
+  }, []);
 
   return (
     <div className="filter-panel card">
@@ -57,7 +55,7 @@ export function FilterPanel({
           />
         </div>
 
-        <div className="filter-group">
+        {/* <div className="filter-group">
           <label className="filter-label">Khoa</label>
           <Select
             value={filters.department}
@@ -65,14 +63,17 @@ export function FilterPanel({
             options={departmentOptions}
             placeholder="Tất cả"
           />
-        </div>
+        </div> */}
 
         <div className="filter-group">
           <label className="filter-label">Giảng viên</label>
           <Select
             value={filters.lecturer}
             onChange={(val) => onFilterChange("lecturer", val)}
-            options={lecturerOptions}
+            options={teachers.map((t) => ({
+              value: String(t.id),
+              label: `${t.username} - ${t.email}`
+            }))}
             placeholder="Tất cả"
           />
         </div>
@@ -85,18 +86,6 @@ export function FilterPanel({
               onFilterChange("status", val as ClassStatus | "")
             }
             options={STATUS_OPTIONS}
-            placeholder="Tất cả"
-          />
-        </div>
-
-        <div className="filter-group">
-          <label className="filter-label">Buổi học</label>
-          <Select
-            value={filters.sessionTime}
-            onChange={(val) =>
-              onFilterChange("sessionTime", val as SessionTime | "")
-            }
-            options={SESSION_OPTIONS}
             placeholder="Tất cả"
           />
         </div>
