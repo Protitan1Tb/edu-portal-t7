@@ -1,0 +1,172 @@
+@reference "tailwindcss";
+
+/* ============================================
+   LOGIN PAGE STYLES
+   ============================================ */
+
+.login-page {
+    @apply min-h-screen flex items-center justify-center p-8 relative overflow-hidden;
+    background: linear-gradient(135deg, #f0f9ff 0%, #fdf4ff 50%, #fef3c7 100%);
+}
+
+.login-container {
+    @apply w-full max-w-[1000px] flex flex-col items-center gap-8 relative z-[1];
+}
+
+/* Logo Section */
+.logo-section {
+    @apply text-center;
+    animation: fadeInDown 0.6s ease-out;
+}
+
+.logo-icon {
+    @apply w-20 h-20 rounded-3xl flex items-center justify-center mx-auto mb-4 text-white relative;
+    background: var(--primary-gradient);
+    box-shadow: 0 8px 32px oklch(.627 .265 303.9 / 0.35);
+}
+
+.sparkle {
+    @apply absolute -top-2 -right-2 text-2xl;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+
+    0%,
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.2) rotate(15deg);
+        opacity: 0.8;
+    }
+}
+
+.logo-title {
+    @apply text-3xl font-bold text-slate-800 mb-1;
+}
+
+.logo-subtitle {
+    @apply text-base text-slate-500;
+}
+
+/* Cards Container */
+.cards-container {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-6 w-full;
+    animation: fadeInUp 0.6s ease-out 0.2s both;
+}
+
+/* Role Selection Card */
+.role-card {
+    @apply flex flex-col gap-4;
+}
+
+.card-title {
+    @apply text-sm font-medium text-slate-500 mb-2;
+}
+
+.role-list {
+    @apply flex flex-col gap-3;
+}
+
+.role-option {
+    @apply flex items-center gap-4 p-4 border-2 border-slate-200 rounded-2xl bg-white cursor-pointer text-left w-full transition-all duration-300;
+}
+
+.role-option:hover {
+    @apply border-fuchsia-300;
+    background: oklch(.627 .265 303.9 / 0.05);
+}
+
+.role-option.active {
+    @apply border-transparent text-white;
+    background: var(--primary-gradient);
+    box-shadow: 0 4px 20px oklch(.627 .265 303.9 / 0.4);
+}
+
+.role-option.active .role-description {
+    @apply text-white/90;
+}
+
+.role-icon {
+    @apply w-11 h-11 rounded-xl flex items-center justify-center shrink-0;
+}
+
+.role-option:not(.active) .role-icon {
+    @apply text-white;
+    background: linear-gradient(135deg, #fbbf24, #fb923c);
+}
+
+.role-option.active .role-icon {
+    @apply bg-white/20 text-white;
+}
+
+.role-info {
+    @apply flex flex-col gap-0.5;
+}
+
+.role-title {
+    @apply text-base font-semibold;
+}
+
+.role-description {
+    @apply text-xs text-slate-400 transition-colors duration-300;
+}
+
+/* Login Form Card */
+.login-card {
+    @apply flex flex-col gap-5;
+}
+
+.selected-role-indicator {
+    @apply flex items-center gap-4 p-4 rounded-2xl text-white;
+    background: var(--primary-gradient);
+    box-shadow: 0 4px 20px oklch(.627 .265 303.9 / 0.35);
+}
+
+.selected-role-indicator .role-icon {
+    @apply bg-white/20;
+}
+
+.selected-role-indicator .role-description {
+    @apply text-white/90;
+}
+
+.login-form {
+    @apply flex flex-col gap-4;
+}
+
+.submit-btn {
+    @apply w-full py-4 px-6 rounded-xl text-white text-base font-semibold cursor-pointer transition-all duration-300 border-none;
+    background: var(--primary-gradient);
+    box-shadow: 0 4px 20px oklch(.627 .265 303.9 / 0.4);
+}
+
+.submit-btn:hover:not(:disabled) {
+    @apply -translate-y-0.5;
+    box-shadow: 0 6px 25px oklch(.627 .265 303.9 / 0.5);
+}
+
+.submit-btn:active:not(:disabled) {
+    @apply translate-y-0;
+}
+
+.submit-btn:disabled {
+    @apply opacity-70 cursor-not-allowed;
+}
+
+.demo-link {
+    @apply bg-transparent border-none text-slate-500 text-sm cursor-pointer p-2 transition-colors duration-200 underline underline-offset-4;
+}
+
+.demo-link:hover {
+    color: var(--primary);
+}
+
+/* Footer */
+.login-footer {
+    @apply text-sm text-slate-500 text-center;
+    animation: fadeInUp 0.6s ease-out 0.4s both;
+}

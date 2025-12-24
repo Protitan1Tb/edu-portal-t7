@@ -1,0 +1,146 @@
+@reference "tailwindcss";
+
+/* ============================================
+   HOME PAGE STYLES
+   ============================================ */
+
+.home-page {
+    @apply min-h-screen relative overflow-hidden;
+    background: linear-gradient(135deg, #f0f9ff 0%, #fdf4ff 50%, #fef3c7 100%);
+}
+
+.home-container {
+    @apply min-h-screen flex flex-col relative z-[1];
+}
+
+/* Header */
+.home-header {
+    @apply flex items-center justify-between px-8 py-4 backdrop-blur-lg border-b border-slate-200;
+    background: var(--card-bg);
+    animation: fadeInDown 0.4s ease-out;
+}
+
+.header-logo {
+    @apply flex items-center gap-3;
+}
+
+.logo-icon-sm {
+    @apply w-10 h-10 rounded-xl flex items-center justify-center text-white;
+    background: var(--primary-gradient);
+}
+
+.header-title {
+    @apply text-xl font-bold text-slate-800;
+}
+
+.header-user {
+    @apply flex items-center gap-4;
+}
+
+.user-info {
+    @apply flex flex-col items-end gap-0.5;
+}
+
+.user-name {
+    @apply text-sm font-semibold text-slate-800;
+}
+
+.user-role {
+    @apply text-xs text-slate-400 capitalize;
+}
+
+.logout-btn {
+    @apply flex items-center gap-2 px-4 py-2 bg-transparent border-2 border-slate-200 rounded-xl text-slate-500 text-sm font-medium cursor-pointer transition-all duration-300;
+}
+
+.logout-btn:hover {
+    @apply border-red-500 text-red-500 bg-red-50;
+}
+
+/* Main Content */
+.home-main {
+    @apply flex-1 p-8 flex flex-col gap-8 max-w-6xl mx-auto w-full;
+}
+
+/* Welcome Card */
+.welcome-card {
+    animation: fadeInUp 0.5s ease-out 0.1s both;
+}
+
+.welcome-content {
+    @apply mb-6;
+}
+
+.welcome-title {
+    @apply text-2xl font-bold text-slate-800 mb-2;
+}
+
+.welcome-subtitle {
+    @apply text-base text-slate-500;
+}
+
+/* Quick Stats */
+.quick-stats {
+    @apply grid grid-cols-1 md:grid-cols-3 gap-4;
+}
+
+.stat-item {
+    @apply flex items-center gap-4 p-4 rounded-2xl border border-slate-200;
+    background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+}
+
+.stat-icon {
+    @apply w-12 h-12 rounded-xl flex items-center justify-center text-white shrink-0;
+    background: var(--primary-gradient);
+}
+
+.stat-info {
+    @apply flex flex-col gap-0.5;
+}
+
+.stat-value {
+    @apply text-xl font-bold text-slate-800;
+}
+
+.stat-label {
+    @apply text-xs text-slate-400;
+}
+
+/* Quick Actions */
+.quick-actions {
+    animation: fadeInUp 0.5s ease-out 0.2s both;
+}
+
+.section-title {
+    @apply text-base font-semibold text-slate-800 mb-4;
+}
+
+.actions-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4;
+}
+
+.action-card {
+    @apply flex flex-col items-center gap-3 p-6 border-2 border-slate-200 rounded-3xl cursor-pointer transition-all duration-300;
+    background: var(--card-bg);
+}
+
+.action-card:hover {
+    @apply border-fuchsia-300 -translate-y-1 shadow-lg;
+    background: oklch(.627 .265 303.9 / 0.05);
+}
+
+.action-icon {
+    @apply w-16 h-16 rounded-2xl flex items-center justify-center text-white;
+    background: var(--primary-gradient);
+    box-shadow: 0 4px 16px oklch(.627 .265 303.9 / 0.3);
+}
+
+.action-label {
+    @apply text-sm font-semibold text-slate-800 text-center;
+}
+
+/* Home Footer */
+.home-footer {
+    @apply text-sm text-slate-500 text-center p-6 border-t border-slate-200;
+    background: var(--card-bg);
+}

@@ -1,24 +1,22 @@
 # Edu-Portal Frontend Style Guide
 
-This document defines the design system and coding conventions for the Edu-Portal frontend application.
+This document defines the design system, coding conventions, and best practices for the Edu-Portal frontend application.
 
 ---
 
 ## 🎨 Design Tokens
 
-### Colors
+### Colors (OKLCH)
 
 ```css
-/* Primary - Magenta/Fuchsia gradient (OKLCH color space) */
+/* Primary - Magenta/Fuchsia gradient */
 --primary: oklch(.627 .265 303.9);
 --primary-light: oklch(.667 .295 322.15);
 --primary-dark: oklch(.606 .25 292.717);
 --primary-gradient: linear-gradient(to right in oklab, oklch(.606 .25 292.717) 0%, oklch(.627 .265 303.9) 50%, oklch(.667 .295 322.15) 100%);
 
-/* Secondary */
+/* Secondary & Accents */
 --secondary: #8b5cf6;
-
-/* Accents */
 --accent-orange: #fb923c;
 --accent-yellow: #fbbf24;
 
@@ -26,148 +24,186 @@ This document defines the design system and coding conventions for the Edu-Porta
 --bg-light: #f8fafc;
 --card-bg: rgba(255, 255, 255, 0.95);
 
-/* Text */
---text-primary: #1e293b;
---text-secondary: #64748b;
---text-muted: #94a3b8;
+/* Text - Use Tailwind: slate-800, slate-500, slate-400 */
+--text-primary: #1e293b;   /* slate-800 */
+--text-secondary: #64748b; /* slate-500 */
+--text-muted: #94a3b8;     /* slate-400 */
 
 /* Borders */
---border-light: #e2e8f0;
+--border-light: #e2e8f0;   /* slate-200 */
 ```
 
 ### Typography
 
 - **Font Family**: `'Be Vietnam Pro'` (Vietnamese-optimized)
-- **Fallback**: `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`
+- **Fallback**: System fonts via Tailwind
 
-| Element | Size | Weight |
-|---------|------|--------|
-| Page Title (h1) | 1.75rem | 700 |
-| Card Title (h2) | 0.875rem | 500 |
-| Body Text | 0.9375rem | 400 |
-| Labels | 0.875rem | 500 |
-| Small/Descriptions | 0.8rem | 400 |
-| Footer | 0.875rem | 400 |
+| Element | Tailwind Class |
+|---------|----------------|
+| Page Title (h1) | `text-3xl font-bold` |
+| Section Title (h2) | `text-base font-semibold` |
+| Body Text | `text-base` |
+| Labels | `text-sm font-medium` |
+| Small/Descriptions | `text-xs` |
 
-### Spacing
+---
 
-Use consistent spacing multiples:
-- `0.25rem` (4px) - micro spacing
-- `0.5rem` (8px) - tight
-- `0.75rem` (12px) - compact
-- `1rem` (16px) - default
-- `1.25rem` (20px) - comfortable
-- `1.5rem` (24px) - relaxed
-- `2rem` (32px) - section spacing
+## 📁 File Structure
 
-### Border Radius
-
-```css
---radius-sm: 8px;   /* Buttons, small elements */
---radius-md: 12px;  /* Inputs, form groups */
---radius-lg: 16px;  /* Cards sections */
---radius-xl: 24px;  /* Main cards, containers */
+```
+src/
+├── index.css               # Global: variables, animations, shared
+├── styles/
+│   └── shared.css          # Shared component styles
+├── pages/
+│   ├── LoginPage/
+│   │   ├── index.tsx       # Page component
+│   │   └── LoginPage.css   # Page styles (Tailwind @apply)
+│   ├── HomePage/
+│   │   ├── index.tsx
+│   │   └── HomePage.css
+│   └── [PageName]/
+│       ├── index.tsx
+│       └── [PageName].css
+├── components/
+│   ├── ui/                 # Basic UI (Button, Input, Card)
+│   └── layout/             # Layout (Header, Sidebar)
+├── services/               # API services
+├── stores/                 # Zustand stores
+├── hooks/                  # Custom React hooks
+└── types/                  # TypeScript types
 ```
 
-### Shadows
+### Page Folder Convention
+
+Each page lives in its own folder:
+
+```
+pages/
+├── LoginPage/
+│   ├── index.tsx           # Main component (export default)
+│   └── LoginPage.css       # Tailwind + custom styles
+```
+
+**Import in App.tsx:**
+```tsx
+import LoginPage from "./pages/LoginPage";  // Uses index.tsx
+```
+
+---
+
+## 🎨 Tailwind CSS (Primary)
+
+We use **Tailwind CSS as the primary styling approach** with `@apply` in CSS files for complex components.
+
+### Tailwind Utilities
+
+```tsx
+// Layout
+<div className="flex items-center justify-between gap-4">
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+
+// Spacing
+<div className="p-8 px-6 py-4 m-4 gap-4">
+
+// Typography
+<h1 className="text-3xl font-bold text-slate-800">
+<p className="text-sm text-slate-500">
+
+// Sizing (Tailwind v4 style)
+<svg className="size-6">     // width: 24px, height: 24px
+<svg className="size-5">     // width: 20px, height: 20px
+
+// Colors
+<div className="bg-white text-slate-800 border-slate-200">
+<button className="bg-fuchsia-500 hover:bg-fuchsia-600">
+
+// States
+<button className="hover:opacity-90 disabled:opacity-50 transition-all">
+
+// Responsive
+<div className="grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+```
+
+### Using @apply in CSS Files
+
+For complex components with multiple states, use `@apply`. 
+
+**Important (Tailwind v4):** Add `@reference "tailwindcss";` at the top of any CSS file that uses `@apply`:
 
 ```css
---shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
---shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
---shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
---shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+/* LoginPage.css */
+@reference "tailwindcss";
+
+.login-page {
+  @apply min-h-screen flex items-center justify-center p-8 relative overflow-hidden;
+  background: linear-gradient(135deg, #f0f9ff 0%, #fdf4ff 50%, #fef3c7 100%);
+}
+
+.submit-btn {
+  @apply w-full py-4 px-6 rounded-xl text-white font-semibold cursor-pointer transition-all;
+  background: var(--primary-gradient);
+  box-shadow: 0 4px 20px oklch(.627 .265 303.9 / 0.4);
+}
+
+.submit-btn:hover:not(:disabled) {
+  @apply -translate-y-0.5;
+  box-shadow: 0 6px 25px oklch(.627 .265 303.9 / 0.5);
+}
 ```
+
+### When to Use What
+
+| Scenario | Approach |
+|----------|----------|
+| Simple layout | Inline Tailwind classes |
+| Component with states | `@apply` in CSS file |
+| Custom gradients/shadows | CSS variables |
+| Animations | CSS `@keyframes` |
+| Responsive grids | Inline Tailwind |
 
 ---
 
 ## 🧩 Component Patterns
 
-### Cards
+### Card (Shared)
 
 ```css
 .card {
+  @apply p-6 rounded-3xl backdrop-blur-lg border border-white/80;
   background: var(--card-bg);
-  border-radius: var(--radius-xl);
-  padding: 1.5rem;
   box-shadow: var(--shadow-xl);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
 }
 ```
 
-### Buttons
+### Primary Button
 
-**Primary Button (Gradient)**
 ```css
 .btn-primary {
+  @apply py-4 px-6 rounded-xl text-white font-semibold cursor-pointer transition-all;
   background: var(--primary-gradient);
-  border: none;
-  border-radius: var(--radius-md);
-  padding: 1rem 1.5rem;
-  color: white;
-  font-weight: 600;
   box-shadow: 0 4px 20px oklch(.627 .265 303.9 / 0.4);
-  transition: all 0.3s ease;
 }
 
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 25px oklch(.627 .265 303.9 / 0.5);
-}
-```
-
-**Secondary/Ghost Button**
-```css
-.btn-ghost {
-  background: transparent;
-  border: 2px solid var(--border-light);
-  border-radius: var(--radius-md);
-  padding: 1rem 1.5rem;
-  color: var(--text-secondary);
-  transition: all 0.3s ease;
+.btn-primary:hover:not(:disabled) {
+  @apply -translate-y-0.5;
 }
 
-.btn-ghost:hover {
-  border-color: var(--primary-light);
-  color: var(--primary);
+.btn-primary:disabled {
+  @apply opacity-70 cursor-not-allowed;
 }
 ```
 
-### Form Inputs
+### Form Input
 
 ```css
 .input-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.875rem 1rem;
-  background: #f8fafc;
-  border: 2px solid var(--border-light);
-  border-radius: var(--radius-md);
-  transition: all 0.3s ease;
+  @apply flex items-center gap-3 p-4 bg-slate-50 border-2 border-slate-200 rounded-xl transition-all;
 }
 
 .input-wrapper:focus-within {
-  border-color: var(--primary);
-  background: white;
+  @apply border-fuchsia-500 bg-white;
   box-shadow: 0 0 0 4px oklch(.627 .265 303.9 / 0.1);
-}
-```
-
-### Selection Items (Active State)
-
-```css
-.selectable-item {
-  border: 2px solid var(--border-light);
-  background: white;
-  transition: all 0.3s ease;
-}
-
-.selectable-item.active {
-  background: var(--primary-gradient);
-  border-color: transparent;
-  color: white;
-  box-shadow: 0 4px 20px oklch(.627 .265 303.9 / 0.4);
 }
 ```
 
@@ -175,11 +211,7 @@ Use consistent spacing multiples:
 
 ## 🎭 Animations
 
-### Standard Transitions
-- Duration: `0.3s` for most interactions
-- Easing: `ease` or `ease-out`
-
-### Page Entry Animations
+Defined in `index.css`:
 
 ```css
 @keyframes fadeInDown {
@@ -191,11 +223,7 @@ Use consistent spacing multiples:
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
 }
-```
 
-### Background Blob Animation
-
-```css
 @keyframes float {
   0%, 100% { transform: translate(0, 0) scale(1); }
   25% { transform: translate(20px, -20px) scale(1.05); }
@@ -204,145 +232,228 @@ Use consistent spacing multiples:
 }
 ```
 
+Usage in page CSS:
+```css
+.welcome-card {
+  animation: fadeInUp 0.5s ease-out 0.1s both;
+}
+```
+
 ---
 
 ## 🖼️ Background Patterns
 
-### Gradient Background with Blobs
-
-Use decorative blurred circles (blobs) for visual interest:
+### Page Background
 
 ```css
-.page-background {
+.page-name {
+  @apply min-h-screen relative overflow-hidden;
   background: linear-gradient(135deg, #f0f9ff 0%, #fdf4ff 50%, #fef3c7 100%);
 }
-
-.bg-blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.6;
-  pointer-events: none;
-}
 ```
 
-**Blob Colors:**
-- Blue: `linear-gradient(135deg, #93c5fd, #a5b4fc)`
-- Pink: `linear-gradient(135deg, #f0abfc, #e879f9)`
-- Purple: `linear-gradient(135deg, #c4b5fd, #a78bfa)`
-- Yellow: `linear-gradient(135deg, #fcd34d, #fbbf24)` (lower opacity)
+### Decorative Blobs
 
----
+Defined in `shared.css`, used in pages:
 
-## 📁 File Structure
-
-```
-src/
-├── pages/           # Page components
-├── components/      # Reusable UI components
-│   ├── ui/          # Basic UI elements (Button, Input, Card)
-│   └── layout/      # Layout components (Header, Sidebar)
-├── services/        # API services
-├── stores/          # Zustand stores
-├── hooks/           # Custom React hooks
-├── utils/           # Utility functions
-└── types/           # TypeScript type definitions
+```tsx
+<div className="bg-blob blob-1" />
+<div className="bg-blob blob-2" />
+<div className="bg-blob blob-3" />
 ```
 
 ---
 
 ## 📝 Coding Conventions
 
-### TypeScript
+### Import Order
 
-- Use double quotes for strings: `"string"`
-- Use interfaces for object types
-- Export types alongside components when related
+```tsx
+// 1. React
+import { useState, useEffect } from "react";
+
+// 2. React Router
+import { useNavigate, useParams } from "react-router";
+
+// 3. External libraries
+import { useQuery } from "@tanstack/react-query";
+
+// 4. Local: stores, services, hooks
+import { useAuthStore } from "../../stores/useAuthStore";
+import { authService } from "../../services/api";
+
+// 5. Styles (last)
+import "./PageName.css";
+```
 
 ### Component Structure
 
 ```tsx
-// 1. Imports
 import { useState } from "react";
-import { useAuthStore } from "../stores/useAuthStore";
+import { useNavigate } from "react-router";
+import { useAuthStore } from "../../stores/useAuthStore";
+import "./PageName.css";
 
-// 2. Types/Interfaces
-interface ComponentProps {
+interface Props {
   title: string;
 }
 
-// 3. Component
-export default function ComponentName({ title }: ComponentProps) {
-  // Hooks first
-  const [state, setState] = useState("");
+export default function PageName({ title }: Props) {
+  // Router hooks
+  const navigate = useNavigate();
+
+  // Store hooks
   const { user } = useAuthStore();
 
+  // Local state
+  const [isLoading, setIsLoading] = useState(false);
+
   // Handlers
-  const handleAction = () => {};
+  const handleSubmit = () => {};
 
   // Render
   return <div>{title}</div>;
 }
 ```
 
-### State Management (Zustand)
+---
+
+## 🗂️ Zustand (State Management)
+
+### Store Pattern
 
 ```tsx
+// stores/useAuthStore.ts
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
-interface StoreState {
-  data: DataType | null;
-  setData: (data: DataType) => void;
-  clear: () => void;
+export interface User {
+  id: string;
+  username: string;
+  role: string;
 }
 
-export const useStore = create<StoreState>()(
+interface AuthState {
+  token: string | null;
+  user: User | null;
+  isAuthenticated: boolean;
+  setAuth: (token: string, user: User) => void;
+  logout: () => void;
+}
+
+export const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({
-      data: null,
-      setData: (data) => set({ data }),
-      clear: () => set({ data: null })
+      token: null,
+      user: null,
+      isAuthenticated: false,
+      setAuth: (token, user) => set({ token, user, isAuthenticated: true }),
+      logout: () => set({ token: null, user: null, isAuthenticated: false })
     }),
-    { name: "store-key" }
+    { name: "auth-storage" }
   )
 );
+```
+
+### Usage
+
+```tsx
+// In components (React context)
+const user = useAuthStore((state) => state.user);
+const { logout } = useAuthStore();
+
+// Outside React (API interceptors)
+const token = useAuthStore.getState().token;
+```
+
+---
+
+## 🧭 React Router
+
+### Route Structure
+
+```tsx
+// App.tsx
+import { Routes, Route, Navigate } from "react-router";
+
+function ProtectedRoute({ children }: { children: React.ReactNode }) {
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  return <>{children}</>;
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/" element={<ProtectedRoute><HomePage /></ProtectedRoute>} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}
+```
+
+### Navigation
+
+```tsx
+import { useNavigate } from "react-router";
+
+const navigate = useNavigate();
+
+// Push
+navigate("/dashboard");
+
+// Replace (no back button)
+navigate("/login", { replace: true });
+
+// Go back
+navigate(-1);
 ```
 
 ---
 
 ## 🎯 Icons
 
-Use Heroicons (solid variant) for consistency:
-- Size in cards/buttons: `w-6 h-6` (24px)
-- Size in inputs: `w-5 h-5` (20px)
-- Size in large displays: `w-10 h-10` (40px)
+Use Heroicons (solid) with Tailwind sizing:
 
----
-
-## 📱 Responsive Breakpoints
-
-```css
-/* Mobile-first approach */
-@media (max-width: 768px) {
-  /* Tablet and below */
-}
-
-@media (max-width: 480px) {
-  /* Mobile only */
-}
+```tsx
+// Tailwind v4 size utilities
+<svg className="size-5">   // 20px
+<svg className="size-6">   // 24px
+<svg className="size-8">   // 32px
+<svg className="size-10">  // 40px
 ```
 
 ---
 
 ## ✅ Checklist for New Pages
 
-1. [ ] Use page background with gradient and blobs
-2. [ ] Wrap content in cards with `backdrop-filter`
-3. [ ] Apply entry animations (`fadeInUp`, `fadeInDown`)
-4. [ ] Use gradient buttons for primary actions
-5. [ ] Include proper focus states on inputs
-6. [ ] Test responsive layout
-7. [ ] Use Zustand for global state
-8. [ ] Follow Vietnamese text conventions (proper diacritics)
+1. [ ] Create folder: `pages/[PageName]/`
+2. [ ] Create `index.tsx` with component
+3. [ ] Create `[PageName].css` with `@reference "tailwindcss";` at top
+4. [ ] Use Tailwind `@apply` for styles
+5. [ ] Import CSS in component
+6. [ ] Add background gradient and blobs
+7. [ ] Apply entry animations
+8. [ ] Add route in `App.tsx`
+9. [ ] Test responsive layout
 
+---
+
+## 📱 Responsive Breakpoints
+
+Use Tailwind breakpoints:
+
+```tsx
+// Mobile first
+<div className="grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+<div className="p-4 md:p-8">
+<div className="hidden md:flex">
+```
+
+| Breakpoint | Min Width | Usage |
+|------------|-----------|-------|
+| `sm` | 640px | Small tablets |
+| `md` | 768px | Tablets |
+| `lg` | 1024px | Laptops |
+| `xl` | 1280px | Desktops |
