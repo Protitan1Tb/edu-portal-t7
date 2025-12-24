@@ -53,7 +53,7 @@ export const getListClasses = async (req: IReq, res: IRes) => {
     const { semester_id } = req.query;
 
     const classes = await classRepo.find({
-      where: { semester: semester_id as Semester },
+      where: { semesterId: semester_id as number },
       select: ['id', 'courseId', 'lecturerId', 'roomId', 'count', 'fromSession', 'toSession'],
       order: { id: 'DESC' },
       relations: {

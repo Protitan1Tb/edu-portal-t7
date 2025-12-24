@@ -1,0 +1,446 @@
+@reference "tailwindcss";
+
+/* ============================================
+   DASHBOARD PAGE STYLES
+   ============================================ */
+
+.dashboard-page {
+  @apply min-h-screen relative overflow-hidden;
+  background: linear-gradient(135deg, #f0f9ff 0%, #fdf4ff 50%, #fef3c7 100%);
+}
+
+.dashboard-container {
+  @apply min-h-screen flex flex-col relative z-1;
+}
+
+/* ============================================
+   HEADER STYLES
+   ============================================ */
+
+.dashboard-header {
+  @apply flex items-center justify-between px-8 py-4 backdrop-blur-lg border-b border-slate-200;
+  background: var(--card-bg);
+  animation: fadeInDown 0.4s ease-out;
+}
+
+.header-brand {
+  @apply flex items-center gap-3;
+}
+
+.brand-logo {
+  @apply w-12 h-12 rounded-2xl flex items-center justify-center text-white;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.brand-text {
+  @apply flex flex-col;
+}
+
+.brand-name {
+  @apply text-lg font-bold text-slate-800;
+}
+
+.brand-subtitle {
+  @apply text-xs text-slate-400;
+}
+
+.header-actions {
+  @apply flex items-center gap-4;
+}
+
+.user-badge {
+  @apply flex items-center gap-3 px-4 py-2 rounded-full border border-slate-200 bg-white;
+}
+
+.user-avatar {
+  @apply w-8 h-8 rounded-full flex items-center justify-center text-white;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+}
+
+.user-details {
+  @apply flex flex-col;
+}
+
+.user-status {
+  @apply text-xs text-slate-400;
+}
+
+.user-name {
+  @apply text-sm font-semibold text-slate-800;
+}
+
+.logout-btn {
+  @apply flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-xl text-slate-600 text-sm font-medium cursor-pointer transition-all duration-300;
+}
+
+.logout-btn:hover {
+  @apply border-red-400 text-red-500 bg-red-50;
+}
+
+/* ============================================
+   NAVIGATION TABS
+   ============================================ */
+
+.nav-tabs {
+  @apply px-6 py-3 backdrop-blur-lg border-b border-slate-200;
+  background: var(--card-bg);
+  animation: fadeInDown 0.4s ease-out 0.1s both;
+}
+
+.nav-tabs-container {
+  @apply flex items-center gap-2 max-w-7xl mx-auto;
+}
+
+.nav-tab {
+  @apply flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium text-slate-500 cursor-pointer transition-all duration-300 border-2 border-transparent;
+  background: transparent;
+}
+
+.nav-tab:hover {
+  @apply text-slate-700 bg-slate-50;
+}
+
+.nav-tab--active {
+  @apply text-white border-fuchsia-500;
+  background: var(--primary-gradient);
+  box-shadow: 0 4px 16px oklch(.627 .265 303.9 / 0.3);
+}
+
+.nav-tab--active:hover {
+  @apply text-white;
+  background: var(--primary-gradient);
+}
+
+/* ============================================
+   MAIN CONTENT
+   ============================================ */
+
+.dashboard-main {
+  @apply flex-1 p-6 flex flex-col gap-6 max-w-7xl mx-auto w-full;
+  animation: fadeInUp 0.5s ease-out 0.2s both;
+}
+
+/* ============================================
+   FILTER PANEL
+   ============================================ */
+
+.filter-panel {
+  @apply p-6;
+}
+
+.filter-header {
+  @apply mb-6;
+}
+
+.filter-title {
+  @apply flex items-center gap-2 text-base font-semibold text-slate-800 mb-1;
+}
+
+.filter-subtitle {
+  @apply text-sm text-slate-500;
+}
+
+.filter-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4;
+}
+
+.filter-group {
+  @apply flex flex-col gap-2;
+}
+
+.filter-label {
+  @apply text-sm font-medium text-slate-600;
+}
+
+.filter-input {
+  @apply w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:border-fuchsia-400 focus:ring-2 focus:ring-fuchsia-100 transition-all;
+}
+
+/* ============================================
+   COURSE LIST SECTION
+   ============================================ */
+
+.course-list-section {
+  @apply p-6;
+}
+
+.section-header {
+  @apply mb-6;
+}
+
+.section-title {
+  @apply text-base font-semibold text-slate-800 mb-1;
+}
+
+.section-subtitle {
+  @apply text-sm text-slate-500;
+}
+
+/* ============================================
+   COURSE TYPE TABS
+   ============================================ */
+
+.course-tabs {
+  @apply flex bg-slate-100 rounded-xl p-1 mb-6;
+}
+
+.course-tab {
+  @apply flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-lg text-sm font-medium text-slate-500 cursor-pointer transition-all duration-300;
+  background: transparent;
+  border: none;
+}
+
+.course-tab:hover {
+  @apply text-slate-700;
+}
+
+.course-tab--active {
+  @apply text-slate-800 bg-white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.tab-count {
+  @apply px-2 py-0.5 text-xs font-semibold rounded-full bg-slate-200 text-slate-600;
+}
+
+.course-tab--active .tab-count {
+  @apply bg-fuchsia-100 text-fuchsia-600;
+}
+
+/* ============================================
+   COURSE TYPE SECTION BANNER
+   ============================================ */
+
+.course-type-section {
+  @apply flex items-center gap-4 p-4 rounded-xl border mb-6;
+}
+
+.section-icon {
+  @apply shrink-0;
+}
+
+.section-text {
+  @apply flex flex-col gap-0.5;
+}
+
+.course-type-section .section-title {
+  @apply text-sm font-semibold mb-0;
+}
+
+.course-type-section .section-description {
+  @apply text-xs opacity-80;
+}
+
+/* ============================================
+   COURSE CARDS
+   ============================================ */
+
+.course-cards {
+  @apply flex flex-col gap-6;
+}
+
+.course-card {
+  @apply p-6;
+}
+
+.course-header {
+  @apply mb-6 pb-6 border-b border-slate-100;
+}
+
+.course-meta {
+  @apply flex items-center gap-3 mb-3;
+}
+
+.course-code {
+  @apply px-3 py-1 bg-slate-100 rounded-lg text-sm font-semibold text-slate-700;
+}
+
+.course-class-count {
+  @apply text-sm text-slate-500;
+}
+
+.course-title {
+  @apply text-xl font-bold text-slate-800 mb-2;
+}
+
+.course-department {
+  @apply text-sm text-slate-500 mb-2;
+}
+
+.course-description {
+  @apply text-sm text-slate-600 leading-relaxed;
+}
+
+.course-classes {
+  @apply space-y-4;
+}
+
+.classes-label {
+  @apply text-sm font-semibold text-slate-700 mb-3;
+}
+
+.classes-list {
+  @apply flex flex-col gap-3;
+}
+
+/* ============================================
+   CLASS OPTION
+   ============================================ */
+
+.class-option {
+  @apply flex items-center gap-4 p-4 rounded-xl border-2 border-slate-200 bg-white cursor-pointer transition-all duration-300;
+}
+
+.class-option:hover:not(.class-option--full) {
+  @apply border-fuchsia-300 bg-fuchsia-50/30;
+}
+
+.class-option--selected {
+  @apply border-fuchsia-500 bg-fuchsia-50;
+}
+
+.class-option--full {
+  @apply opacity-60 cursor-not-allowed bg-slate-50;
+}
+
+.class-option-checkbox {
+  @apply shrink-0;
+}
+
+.class-checkbox {
+  @apply w-5 h-5 rounded-md border-2 border-slate-300 cursor-pointer;
+  accent-color: oklch(.627 .265 303.9);
+}
+
+.class-checkbox:checked {
+  @apply border-fuchsia-500;
+}
+
+.class-option-content {
+  @apply flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4;
+}
+
+.class-info-item {
+  @apply flex items-start gap-3;
+}
+
+.class-info-text {
+  @apply flex flex-col;
+}
+
+.info-label {
+  @apply text-xs text-slate-400;
+}
+
+.info-value {
+  @apply text-sm font-medium text-slate-700;
+}
+
+.class-option-slots {
+  @apply flex items-center gap-2 shrink-0 px-4 py-2 bg-slate-50 rounded-lg;
+}
+
+.slots-text {
+  @apply text-sm font-bold text-slate-700;
+}
+
+.slots-text--full {
+  @apply text-red-500;
+}
+
+.slots-label {
+  @apply text-xs text-slate-400;
+}
+
+/* ============================================
+   EMPTY STATES
+   ============================================ */
+
+.empty-content {
+  @apply flex flex-col items-center justify-center py-20 text-center;
+}
+
+.empty-icon {
+  @apply mb-6 text-slate-300;
+}
+
+.empty-content h3 {
+  @apply text-lg font-semibold text-slate-700 mb-2;
+}
+
+.empty-content p {
+  @apply text-sm text-slate-500;
+}
+
+.empty-courses {
+  @apply text-center py-12 text-slate-500;
+}
+
+.loading-state {
+  @apply flex flex-col items-center justify-center py-12 text-slate-500;
+}
+
+.loading-spinner {
+  @apply w-8 h-8 border-3 border-slate-200 border-t-fuchsia-500 rounded-full animate-spin mb-4;
+}
+
+/* ============================================
+   HELP BUTTON
+   ============================================ */
+
+.help-button {
+  @apply fixed bottom-6 right-6 w-12 h-12 rounded-full flex items-center justify-center text-white cursor-pointer transition-all duration-300 z-50;
+  background: var(--primary-gradient);
+  box-shadow: 0 4px 20px oklch(.627 .265 303.9 / 0.4);
+  border: none;
+}
+
+.help-button:hover {
+  @apply -translate-y-1;
+  box-shadow: 0 6px 25px oklch(.627 .265 303.9 / 0.5);
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================ */
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    @apply px-4 py-3 flex-wrap gap-4;
+  }
+
+  .header-actions {
+    @apply w-full justify-between;
+  }
+
+  .nav-tabs-container {
+    @apply overflow-x-auto pb-2;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-tab {
+    @apply px-4 py-2 whitespace-nowrap;
+  }
+
+  .dashboard-main {
+    @apply px-4;
+  }
+
+  .filter-grid {
+    @apply grid-cols-1;
+  }
+
+  .class-option-content {
+    @apply grid-cols-1;
+  }
+
+  .course-tabs {
+    @apply overflow-x-auto;
+  }
+
+  .course-tab {
+    @apply px-3 py-2 text-xs whitespace-nowrap;
+  }
+}
+
