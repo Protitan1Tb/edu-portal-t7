@@ -1,4 +1,5 @@
 import { Class } from '@src/repos/entities/Class';
+import { Transaction } from 'typeorm';
 
 export default {
   Base: '/api',
@@ -46,6 +47,12 @@ export default {
   },
   Semesters: {
     Base: '/semesters',
+    Get: '/all',
+  },
+
+  Transaction: {
+    Base: '/transactions',
+    Create: '/create',
     Get: '/all',
   },
 } as const;

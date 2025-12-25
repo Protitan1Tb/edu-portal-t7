@@ -227,3 +227,16 @@ export const createPolicySchema = z.object({
 });
 
 export const updatePolicySchema = createPolicySchema.omit({ name: true }).partial();
+
+export const createTransactionSchema = z.object({
+  user_id: z.coerce.number().int().positive(),
+
+  semester_id: z.coerce.number().int().positive(),
+
+  status: z.enum(['paid', 'overdue'], {
+    error: (iss) =>
+      iss.input === undefined ? 'type is required' : 'role must be one of: paid | overdue ',
+  }),
+
+  value: z.coerce.number().positive('Value must be a positive number'),
+});
