@@ -9,4 +9,5 @@ export { CourseTabs } from "./CourseTabs";
 export { CourseTypeSection } from "./CourseTypeSection";
 export { RegistrationStats } from "./RegistrationStats";
 export { WeeklySchedule } from "./WeeklySchedule";
+export { RegisteredClassList } from "./RegisteredClassList";
 

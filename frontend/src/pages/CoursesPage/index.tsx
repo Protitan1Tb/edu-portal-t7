@@ -3,6 +3,7 @@ import { DashboardHeader } from "../../components/layout/DashboardHeader";
 import { NavTabs } from "../../components/layout/NavTabs";
 import { RegistrationStats } from "../../components/ui/RegistrationStats";
 import { WeeklySchedule } from "../../components/ui/WeeklySchedule";
+import { RegisteredClassList } from "../../components/ui/RegisteredClassList";
 import { QuestionMarkCircleIcon } from "../../components/ui/Icons";
 import { useRegisteredClasses } from "../../hooks/useRegisteredClasses";
 import { useSemesterStore } from "../../stores/useSemesterStore";
@@ -59,6 +60,9 @@ export default function CoursesPage() {
 
               {/* Weekly Schedule */}
               <WeeklySchedule classes={registeredClasses} />
+
+              {/* Registered Classes List */}
+              <RegisteredClassList classes={registeredClasses} />
 
               {/* Empty State */}
               {registeredClasses.length === 0 && (
