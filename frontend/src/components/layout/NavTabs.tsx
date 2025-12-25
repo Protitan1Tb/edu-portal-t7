@@ -22,7 +22,7 @@ interface Tab {
 }
 
 const TABS: Tab[] = [
-  { id: "home", label: "Trang chủ", icon: HomeIcon, path: "/dashboard" },
+  // { id: "home", label: "Trang chủ", icon: HomeIcon, path: "/dashboard" },
   {
     id: "register",
     label: "Đăng ký",
