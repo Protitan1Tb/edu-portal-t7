@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { DashboardHeader } from "../../components/layout/DashboardHeader";
-import { NavTabs, type TabId } from "../../components/layout/NavTabs";
+import { NavTabs } from "../../components/layout/NavTabs";
 import { FilterPanel } from "../../components/ui/FilterPanel";
 import { CourseTabs } from "../../components/ui/CourseTabs";
 import { CourseTypeSection } from "../../components/ui/CourseTypeSection";
@@ -22,7 +22,6 @@ import { useSemesterStore } from "../../stores/useSemesterStore";
 export default function DashboardPage() {
   // get semester from store
   const currentSemester = useSemesterStore((state) => state.currentSemester);
-  const [activeTab, setActiveTab] = useState<TabId>("register");
   const [activeCourseType, setActiveCourseType] =
     useState<CourseType>("required");
 
@@ -121,22 +120,8 @@ export default function DashboardPage() {
     }
   };
 
-  // Render content based on active tab
+  // Render main content
   const renderContent = () => {
-    if (activeTab !== "register") {
-      return (
-        <div className="empty-content">
-          <div className="empty-icon">
-            <QuestionMarkCircleIcon className="size-16" />
-          </div>
-          <h3>Chức năng đang phát triển</h3>
-          <p>
-            Tính năng này sẽ sớm được cập nhật trong các phiên bản tiếp theo.
-          </p>
-        </div>
-      );
-    }
-
     return (
       <>
         {/* Filter Panel */}
@@ -247,7 +232,7 @@ export default function DashboardPage() {
         <DashboardHeader />
 
         {/* Navigation Tabs */}
-        <NavTabs activeTab={activeTab} onTabChange={setActiveTab} />
+        <NavTabs />
 
         {/* Main Content */}
         <main className="dashboard-main">{renderContent()}</main>

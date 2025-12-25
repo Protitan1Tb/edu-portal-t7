@@ -1,0 +1,310 @@
+@reference "tailwindcss";
+
+/* ============================================
+   COURSES PAGE STYLES
+   ============================================ */
+
+.courses-page {
+  @apply min-h-screen relative overflow-hidden;
+  background: linear-gradient(135deg, #f0f9ff 0%, #fdf4ff 50%, #fef3c7 100%);
+}
+
+.courses-container {
+  @apply min-h-screen flex flex-col relative z-1;
+}
+
+.courses-main {
+  @apply flex-1 p-6 flex flex-col gap-6 max-w-7xl mx-auto w-full;
+  animation: fadeInUp 0.5s ease-out 0.2s both;
+}
+
+/* ============================================
+   REGISTRATION STATS
+   ============================================ */
+
+.registration-stats {
+  @apply rounded-3xl overflow-hidden;
+  background: linear-gradient(135deg, #0ea5e9 0%, #22d3ee 100%);
+  box-shadow: 0 10px 40px rgba(14, 165, 233, 0.3);
+}
+
+.stats-header {
+  @apply flex items-center justify-between px-6 py-4;
+}
+
+.stats-info {
+  @apply flex flex-col;
+}
+
+.stats-title {
+  @apply text-white text-lg font-semibold;
+}
+
+.stats-subtitle {
+  @apply text-white/80 text-sm;
+}
+
+.stats-badge {
+  @apply flex flex-col items-end;
+}
+
+.stats-count {
+  @apply text-white text-3xl font-bold;
+}
+
+.stats-label {
+  @apply text-white/80 text-sm;
+}
+
+.stats-cards {
+  @apply grid grid-cols-3 gap-0;
+}
+
+.stat-card {
+  @apply flex items-center gap-3 px-6 py-4;
+}
+
+.stat-card--credits {
+  @apply bg-blue-600/90;
+}
+
+.stat-card--approved {
+  @apply bg-teal-500/90;
+}
+
+.stat-card--pending {
+  @apply bg-cyan-500/90;
+}
+
+.stat-card-icon {
+  @apply flex items-center justify-center w-8 h-8 rounded-lg bg-white/20 text-white;
+}
+
+.stat-card-content {
+  @apply flex flex-col;
+}
+
+.stat-card-label {
+  @apply text-white/80 text-xs;
+}
+
+.stat-card-value {
+  @apply text-white text-2xl font-bold;
+}
+
+/* ============================================
+   WEEKLY SCHEDULE
+   ============================================ */
+
+.weekly-schedule {
+  @apply p-6;
+}
+
+.schedule-header {
+  @apply mb-6;
+}
+
+.schedule-title-wrapper {
+  @apply flex items-center gap-3;
+}
+
+.schedule-title {
+  @apply text-base font-semibold text-slate-800;
+}
+
+.schedule-subtitle {
+  @apply text-sm text-slate-500;
+}
+
+.schedule-grid-wrapper {
+  @apply overflow-x-auto;
+}
+
+.schedule-container {
+  @apply relative min-w-[700px];
+}
+
+.schedule-grid {
+  @apply w-full;
+}
+
+.schedule-row {
+  @apply grid;
+  grid-template-columns: 60px repeat(7, 1fr);
+}
+
+.schedule-row--header {
+  @apply bg-slate-50 rounded-t-xl;
+  height: 44px;
+}
+
+.schedule-cell {
+  @apply px-2 py-3 text-center text-sm border-b border-r border-slate-100;
+}
+
+.schedule-cell:last-child {
+  @apply border-r-0;
+}
+
+.schedule-cell--time {
+  @apply text-slate-500 font-medium bg-white border-r border-slate-200 text-xs flex items-center justify-center;
+  height: 48px;
+}
+
+.schedule-cell--day {
+  @apply font-semibold text-slate-700 flex items-center justify-center;
+}
+
+.schedule-cell--empty {
+  @apply bg-slate-50/50;
+  height: 48px;
+}
+
+/* Class blocks overlay */
+.schedule-classes-overlay {
+  @apply absolute top-0 left-0 w-full h-full pointer-events-none;
+}
+
+.schedule-class-block {
+  @apply absolute rounded-lg flex items-center justify-center pointer-events-auto cursor-default;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.schedule-class-block:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+}
+
+.schedule-class-content {
+  @apply flex flex-col items-center justify-center gap-0.5 p-2 text-center w-full h-full;
+}
+
+.schedule-class-code {
+  @apply text-xs font-bold leading-tight;
+}
+
+.schedule-class-room {
+  @apply text-xs text-slate-500;
+}
+
+/* ============================================
+   SCHEDULE LEGEND
+   ============================================ */
+
+.schedule-legend {
+  @apply flex flex-wrap items-center gap-4 mt-6 pt-4 border-t border-slate-200;
+}
+
+.legend-label {
+  @apply text-sm font-medium text-slate-600;
+}
+
+.legend-items {
+  @apply flex flex-wrap items-center gap-4;
+}
+
+.legend-item {
+  @apply flex items-center gap-2;
+}
+
+.legend-color {
+  @apply w-3 h-3 rounded-sm;
+}
+
+.legend-text {
+  @apply text-sm text-slate-600;
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+
+.empty-courses-state {
+  @apply flex flex-col items-center justify-center py-16 text-center;
+}
+
+.empty-courses-state .empty-icon {
+  @apply mb-6 text-slate-300;
+}
+
+.empty-courses-state h3 {
+  @apply text-lg font-semibold text-slate-700 mb-2;
+}
+
+.empty-courses-state p {
+  @apply text-sm text-slate-500 max-w-md mb-6;
+}
+
+.btn-goto-register {
+  @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white font-semibold transition-all duration-300;
+  background: var(--primary-gradient);
+  box-shadow: 0 4px 20px oklch(0.627 0.265 303.9 / 0.4);
+  text-decoration: none;
+}
+
+.btn-goto-register:hover {
+  @apply -translate-y-0.5;
+  box-shadow: 0 6px 25px oklch(0.627 0.265 303.9 / 0.5);
+}
+
+/* Loading state - reuse from DashboardPage */
+.loading-state {
+  @apply flex flex-col items-center justify-center py-12 text-slate-500;
+}
+
+.loading-spinner {
+  @apply w-8 h-8 border-3 border-slate-200 border-t-fuchsia-500 rounded-full animate-spin mb-4;
+}
+
+/* Help button - reuse from DashboardPage */
+.help-button {
+  @apply fixed bottom-6 right-6 w-12 h-12 rounded-full flex items-center justify-center text-white cursor-pointer transition-all duration-300 z-50;
+  background: var(--primary-gradient);
+  box-shadow: 0 4px 20px oklch(0.627 0.265 303.9 / 0.4);
+  border: none;
+}
+
+.help-button:hover {
+  @apply -translate-y-1;
+  box-shadow: 0 6px 25px oklch(0.627 0.265 303.9 / 0.5);
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================ */
+
+@media (max-width: 768px) {
+  .courses-main {
+    @apply px-4;
+  }
+
+  .stats-header {
+    @apply flex-col items-start gap-2;
+  }
+
+  .stats-badge {
+    @apply flex-row items-center gap-2;
+  }
+
+  .stats-count {
+    @apply text-xl;
+  }
+
+  .stats-cards {
+    @apply grid-cols-1;
+  }
+
+  .stat-card {
+    @apply border-b border-white/10;
+  }
+
+  .stat-card:last-child {
+    @apply border-b-0;
+  }
+
+  .schedule-legend {
+    @apply flex-col items-start;
+  }
+}
+
