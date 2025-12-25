@@ -13,7 +13,7 @@ export default function CoursesPage() {
   const currentSemester = useSemesterStore((state) => state.currentSemester);
 
   // Fetch registered classes for current user
-  const { registeredClasses, isLoading, stats } = useRegisteredClasses(
+  const { registeredClasses, isLoading, stats, refetch } = useRegisteredClasses(
     currentSemester?.id
   );
 
@@ -54,15 +54,16 @@ export default function CoursesPage() {
                 academicYear={academicYear}
                 totalCourses={stats.totalCourses}
                 totalCredits={stats.totalCredits}
-                approvedCount={stats.approvedCount}
-                pendingCount={stats.pendingCount}
               />
 
               {/* Weekly Schedule */}
               <WeeklySchedule classes={registeredClasses} />
 
               {/* Registered Classes List */}
-              <RegisteredClassList classes={registeredClasses} />
+              <RegisteredClassList
+                classes={registeredClasses}
+                onClassCancelled={refetch}
+              />
 
               {/* Empty State */}
               {registeredClasses.length === 0 && (
@@ -92,4 +93,3 @@ export default function CoursesPage() {
     </div>
   );
 }
-

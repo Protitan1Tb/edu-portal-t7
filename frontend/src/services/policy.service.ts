@@ -13,8 +13,11 @@ export interface CreatePolicyRequest {
 }
 
 export interface UpdatePolicyRequest {
-  name?: string;
-  discount_percent?: number;
+  discount_percent: number;
+}
+
+export interface GetListPoliciesParams {
+  student_id?: number;
 }
 
 // Response types
@@ -23,6 +26,12 @@ export interface CreatePolicyResponse {
 }
 
 export interface GetListPoliciesResponse {
+  message: string;
+  count: number;
+  data: PolicyInfo[];
+}
+
+export interface GetPoliciesByUserResponse {
   data: PolicyInfo[];
 }
 
@@ -46,13 +55,19 @@ export const policyService = {
     return response.data;
   },
 
-  getListPolicies: async (): Promise<GetListPoliciesResponse> => {
-    const response = await api.get<GetListPoliciesResponse>("/policies/all");
+  getListPolicies: async (
+    params?: GetListPoliciesParams
+  ): Promise<GetListPoliciesResponse> => {
+    const response = await api.get<GetListPoliciesResponse>("/policies/all", {
+      params
+    });
     return response.data;
   },
 
-  getPoliciesByUser: async (userId: number): Promise<GetListPoliciesResponse> => {
-    const response = await api.get<GetListPoliciesResponse>(
+  getPoliciesByUser: async (
+    userId: number
+  ): Promise<GetPoliciesByUserResponse> => {
+    const response = await api.get<GetPoliciesByUserResponse>(
       `/policies/user/${userId}`
     );
     return response.data;

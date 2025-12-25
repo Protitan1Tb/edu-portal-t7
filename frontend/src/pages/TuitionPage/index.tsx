@@ -25,9 +25,7 @@ function ClassTypeBadge({ type }: { type: string }) {
     TH: "TH"
   };
 
-  return (
-    <span className="class-type-badge">{typeLabels[type] || type}</span>
-  );
+  return <span className="class-type-badge">{typeLabels[type] || type}</span>;
 }
 
 export default function TuitionPage() {
@@ -36,9 +34,8 @@ export default function TuitionPage() {
   const user = useAuthStore((state) => state.user);
 
   // Fetch registered classes for current user
-  const { registeredClasses, isLoading: isLoadingClasses } = useRegisteredClasses(
-    currentSemester?.id
-  );
+  const { registeredClasses, isLoading: isLoadingClasses } =
+    useRegisteredClasses(currentSemester?.id);
 
   // State for user policies (discounts)
   const [userPolicies, setUserPolicies] = useState<PolicyInfo[]>([]);
@@ -60,7 +57,7 @@ export default function TuitionPage() {
       setIsLoadingPolicies(true);
       try {
         // Try to get user-specific policies first
-        const response = await policyService.getPoliciesByUser(Number(user.id));
+        const response = await policyService.getListPolicies();
         if (response.data && response.data.length > 0) {
           setUserPolicies(response.data);
         } else {
@@ -123,13 +120,13 @@ export default function TuitionPage() {
   // Calculate totals
   const calculations = useMemo(() => {
     const subtotal = courseItems.reduce((sum, item) => sum + item.price, 0);
-    
+
     // Calculate total discount percentage
     const totalDiscountPercent = userPolicies.reduce(
       (sum, policy) => sum + policy.discountPercent,
       0
     );
-    
+
     const discountAmount = Math.floor(subtotal * (totalDiscountPercent / 100));
     const total = subtotal - discountAmount;
 
@@ -152,7 +149,7 @@ export default function TuitionPage() {
   // Handle fake payment process
   const handlePayment = () => {
     if (isProcessingPayment || paymentSuccess) return;
-    
+
     setIsProcessingPayment(true);
     setPaymentCountdown(5);
   };
@@ -192,7 +189,13 @@ export default function TuitionPage() {
 
       processPayment();
     }
-  }, [isProcessingPayment, paymentCountdown, user, currentSemester, calculations.total]);
+  }, [
+    isProcessingPayment,
+    paymentCountdown,
+    user,
+    currentSemester,
+    calculations.total
+  ]);
 
   const isLoading = isLoadingClasses || isLoadingPolicies;
 
@@ -231,7 +234,7 @@ export default function TuitionPage() {
                 {/* Course Details Section */}
                 <div className="course-details-section">
                   <h3 className="section-label">Chi tiết môn học</h3>
-                  
+
                   {courseItems.length === 0 ? (
                     <div className="empty-courses">
                       <p>Chưa có môn học nào được đăng ký trong học kỳ này.</p>
@@ -242,12 +245,17 @@ export default function TuitionPage() {
                         <div key={item.code} className="course-item">
                           <div className="course-item-info">
                             <div className="course-item-name">
-                              <span className="course-item-title">{item.title}</span>
-                              <span className="course-item-code">{item.code}</span>
+                              <span className="course-item-title">
+                                {item.title}
+                              </span>
+                              <span className="course-item-code">
+                                {item.code}
+                              </span>
                               <ClassTypeBadge type={item.type} />
                             </div>
                             <div className="course-item-credits">
-                              {item.credit} TC × {formatCurrency(pricePerCredit)} VNĐ
+                              {item.credit} TC ×{" "}
+                              {formatCurrency(pricePerCredit)} VNĐ
                             </div>
                           </div>
                           <div className="course-item-price">
@@ -279,7 +287,8 @@ export default function TuitionPage() {
                     <div className="discount-total">
                       <span>Tổng giảm giá:</span>
                       <span className="discount-total-value">
-                        -{formatCurrency(calculations.discountAmount)} VNĐ ({calculations.totalDiscountPercent}%)
+                        -{formatCurrency(calculations.discountAmount)} VNĐ (
+                        {calculations.totalDiscountPercent}%)
                       </span>
                     </div>
                   </div>
@@ -307,7 +316,9 @@ export default function TuitionPage() {
                   <div className="payment-info-content">
                     <div className="payment-info-row">
                       <span className="payment-info-label">Ngân hàng:</span>
-                      <span className="payment-info-value">Vietcombank - Chi nhánh Thủ Đức</span>
+                      <span className="payment-info-value">
+                        Vietcombank - Chi nhánh Thủ Đức
+                      </span>
                     </div>
                     <div className="payment-info-row">
                       <span className="payment-info-label">Số tài khoản:</span>
@@ -315,12 +326,15 @@ export default function TuitionPage() {
                     </div>
                     <div className="payment-info-row">
                       <span className="payment-info-label">Tên tài khoản:</span>
-                      <span className="payment-info-value">Trường Đại học XYZ</span>
+                      <span className="payment-info-value">
+                        Trường Đại học XYZ
+                      </span>
                     </div>
                     <div className="payment-info-row">
                       <span className="payment-info-label">Nội dung:</span>
                       <span className="payment-info-value payment-info-value--code">
-                        {user?.username || "SV001"} HP {semesterName?.replace("Học kỳ ", "HK")} {academicYear}
+                        {user?.username || "SV001"} HP{" "}
+                        {semesterName?.replace("Học kỳ ", "HK")} {academicYear}
                       </span>
                     </div>
                   </div>
@@ -366,4 +380,3 @@ export default function TuitionPage() {
     </div>
   );
 }
-

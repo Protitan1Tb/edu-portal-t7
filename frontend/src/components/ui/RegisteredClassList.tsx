@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   UserIcon,
   ClockIcon,
@@ -7,11 +8,12 @@ import {
   CheckCircleIcon
 } from "./Icons";
 import { Badge } from "./Badge";
+import { classService } from "../../services/class.service";
 import type { RegisteredClassInfo } from "../../hooks/useRegisteredClasses";
 
 interface RegisteredClassListProps {
   classes: RegisteredClassInfo[];
-  onSwitchClass?: (classId: number) => void;
+  onClassCancelled?: () => void;
 }
 
 // Get course type label and variant
@@ -38,7 +40,9 @@ function isPracticalCourse(courseCode: string): boolean {
 }
 
 // Format schedule display
-function formatScheduleDisplay(schedule: RegisteredClassInfo["schedule"]): string {
+function formatScheduleDisplay(
+  schedule: RegisteredClassInfo["schedule"]
+): string {
   return `${schedule.dayName} (${schedule.startTime}-${schedule.endTime})`;
 }
 
@@ -59,8 +63,29 @@ function getRegistrationDates(): { registered: string; approved: string } {
 
 export function RegisteredClassList({
   classes,
-  onSwitchClass
+  onClassCancelled
 }: RegisteredClassListProps) {
+  const [cancellingId, setCancellingId] = useState<number | null>(null);
+
+  const handleCancelClass = async (classId: number, courseTitle: string) => {
+    const confirmed = window.confirm(
+      `Bạn có chắc chắn muốn huỷ đăng ký lớp "${courseTitle}"?`
+    );
+
+    if (!confirmed) return;
+
+    try {
+      setCancellingId(classId);
+      await classService.cancelRegistration(classId);
+      onClassCancelled?.();
+    } catch (error) {
+      console.error("Failed to cancel registration:", error);
+      alert("Huỷ đăng ký thất bại. Vui lòng thử lại.");
+    } finally {
+      setCancellingId(null);
+    }
+  };
+
   if (classes.length === 0) return null;
 
   // Group classes by course
@@ -79,7 +104,7 @@ export function RegisteredClassList({
       courseMap.set(cls.courseCode, {
         courseCode: cls.courseCode,
         courseTitle: cls.courseTitle,
-        courseCredits: cls.courseCredits,
+        courseCredits: cls.courseCredit,
         classes: []
       });
     }
@@ -121,12 +146,14 @@ export function RegisteredClassList({
                   )}
                 </div>
                 <button
-                  className="switch-class-btn"
-                  onClick={() => onSwitchClass?.(cls.id)}
-                  disabled={!onSwitchClass}
+                  className="cancel-class-btn"
+                  onClick={() => handleCancelClass(cls.id, course.courseTitle)}
+                  disabled={cancellingId === cls.id}
                 >
-                  <SwitchIcon className="size-4" />
-                  <span>Chuyển lớp</span>
+                  <CancelIcon className="size-4" />
+                  <span>
+                    {cancellingId === cls.id ? "Đang huỷ..." : "Huỷ lớp"}
+                  </span>
                 </button>
               </div>
 
@@ -195,8 +222,8 @@ export function RegisteredClassList({
   );
 }
 
-// Switch icon
-function SwitchIcon({ className = "size-6" }: { className?: string }) {
+// Cancel icon (X mark)
+function CancelIcon({ className = "size-6" }: { className?: string }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -206,10 +233,9 @@ function SwitchIcon({ className = "size-6" }: { className?: string }) {
     >
       <path
         fillRule="evenodd"
-        d="M15.97 2.47a.75.75 0 011.06 0l4.5 4.5a.75.75 0 010 1.06l-4.5 4.5a.75.75 0 11-1.06-1.06l3.22-3.22H7.5a.75.75 0 010-1.5h11.69l-3.22-3.22a.75.75 0 010-1.06zm-7.94 9a.75.75 0 010 1.06l-3.22 3.22H16.5a.75.75 0 010 1.5H4.81l3.22 3.22a.75.75 0 11-1.06 1.06l-4.5-4.5a.75.75 0 010-1.06l4.5-4.5a.75.75 0 011.06 0z"
+        d="M5.47 5.47a.75.75 0 011.06 0L12 10.94l5.47-5.47a.75.75 0 111.06 1.06L13.06 12l5.47 5.47a.75.75 0 11-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 01-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 010-1.06z"
         clipRule="evenodd"
       />
     </svg>
   );
 }
-

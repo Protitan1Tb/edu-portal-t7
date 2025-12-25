@@ -57,7 +57,7 @@
 }
 
 .stats-cards {
-  @apply grid grid-cols-3 gap-0;
+  @apply grid grid-cols-1 gap-0;
 }
 
 .stat-card {
@@ -237,15 +237,15 @@
   @apply text-sm text-slate-500;
 }
 
-.switch-class-btn {
-  @apply flex items-center gap-2 px-4 py-2 rounded-lg border border-blue-200 bg-white text-blue-600 text-sm font-medium cursor-pointer transition-all duration-200;
+.cancel-class-btn {
+  @apply flex items-center gap-2 px-4 py-2 rounded-lg border border-red-200 bg-white text-red-600 text-sm font-medium cursor-pointer transition-all duration-200;
 }
 
-.switch-class-btn:hover:not(:disabled) {
-  @apply bg-blue-50 border-blue-300;
+.cancel-class-btn:hover:not(:disabled) {
+  @apply bg-red-50 border-red-300;
 }
 
-.switch-class-btn:disabled {
+.cancel-class-btn:disabled {
   @apply opacity-50 cursor-not-allowed text-slate-400 border-slate-200;
 }
 
@@ -412,4 +412,3 @@
     @apply flex-col items-start;
   }
 }
-
