@@ -5,6 +5,7 @@ import { Semester } from '@src/repos/entities/Semester';
 import { User } from '@src/repos/entities/User';
 import { IReq, IRes } from '@src/routes/common/types';
 import { In } from 'typeorm';
+import logger from 'jet-logger';
 
 export const createClass = async (req: IReq, res: IRes) => {
   const data = req.body;
@@ -57,7 +58,9 @@ export const getListClasses = async (req: IReq, res: IRes) => {
       select: ['id', 'courseId', 'lecturerId', 'roomId', 'count', 'fromSession', 'toSession'],
       order: { id: 'DESC' },
       relations: {
-        course: true,
+        course: {
+          parentCourse: true,
+        },
         lecturer: true,
         room: true,
         semester: true,
@@ -97,17 +100,22 @@ export const getListClasses = async (req: IReq, res: IRes) => {
 };
 
 export const registerClass = async (req: IReq, res: IRes) => {
-  const { student_id, class_id } = req.body;
-  const newRegistration = studentClassRepo.create({
-    studentId: student_id,
-    classId: class_id,
-  });
+  try {
+    const { student_id, class_id } = req.body;
+    const newRegistration = studentClassRepo.create({
+      studentId: student_id,
+      classId: class_id,
+    });
 
-  await studentClassRepo.save(newRegistration);
+    await studentClassRepo.save(newRegistration);
 
-  return res.status(201).json({
-    message: 'Đăng ký môn học thành công',
-  });
+    return res.status(201).json({
+      message: 'Đăng ký môn học thành công',
+    });
+  } catch (error) {
+    logger.err(error);
+    return res.status(500).json({ message: 'Internal Server Error' });
+  }
 };
 
 export const cancelClassRegistration = async (req: IReq, res: IRes) => {
@@ -115,10 +123,10 @@ export const cancelClassRegistration = async (req: IReq, res: IRes) => {
     const { id } = req.params;
     const cancelClassRegister = await studentClassRepo.findOneBy({ id: Number(id) });
     if (!cancelClassRegister) {
-      return res.status(404).json({ message: 'The class not found' });
+      return res.status(404).json({ message: "Student didn't register this class" });
     }
     await studentClassRepo.remove(cancelClassRegister);
-    return res.json({ message: 'Delete class successfully' });
+    return res.json({ message: 'Cancel successfully' });
   } catch (error) {
     return res.status(500).json({ message: 'error during sever delete' });
   }
