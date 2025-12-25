@@ -9,6 +9,7 @@ import { useAuthStore } from "../../stores/useAuthStore";
 import { policyService, type PolicyInfo } from "../../services/policy.service";
 import { transactionService } from "../../services/transaction.service";
 import "./TuitionPage.css";
+import { useTransactionStore } from "../../stores/useTransactionStore";
 
 // Format number with thousand separators (Vietnamese format)
 function formatCurrency(value: number): string {
@@ -31,6 +32,9 @@ function ClassTypeBadge({ type }: { type: string }) {
 export default function TuitionPage() {
   const currentSemester = useSemesterStore((state) => state.currentSemester);
   const settings = useSettingStore((state) => state.settings);
+  const { hasPaidCurrentSemester, transactions } = useTransactionStore(
+    (state) => state
+  );
   const user = useAuthStore((state) => state.user);
 
   // Fetch registered classes for current user
@@ -45,6 +49,12 @@ export default function TuitionPage() {
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
   const [paymentCountdown, setPaymentCountdown] = useState(0);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
+
+  useEffect(() => {
+    if (hasPaidCurrentSemester) {
+      setPaymentSuccess(true);
+    }
+  }, [hasPaidCurrentSemester]);
 
   // Fetch user-specific policies (discounts)
   useEffect(() => {
@@ -345,7 +355,19 @@ export default function TuitionPage() {
                   {paymentSuccess ? (
                     <div className="payment-success">
                       <CheckIcon className="size-6" />
-                      <span>Thanh toán thành công!</span>
+                      <span>
+                        Thanh toán thành công!
+                        {(() => {
+                          const paidTransaction = transactions.find(
+                            (t) => t.status === "paid"
+                          );
+                          if (paidTransaction?.paymentDate) {
+                            const date = new Date(paidTransaction.paymentDate);
+                            return ` (${date.toLocaleDateString("vi-VN")})`;
+                          }
+                          return "";
+                        })()}
+                      </span>
                     </div>
                   ) : (
                     <button

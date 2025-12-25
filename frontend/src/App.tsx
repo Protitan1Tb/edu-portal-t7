@@ -7,6 +7,7 @@ import TuitionPage from "./pages/TuitionPage";
 import { useAuthStore } from "./stores/useAuthStore";
 import { useSemesterStore } from "./stores/useSemesterStore";
 import { useSettingStore } from "./stores/useSettingStore";
+import { useTransactionStore } from "./stores/useTransactionStore";
 
 // Protected route wrapper
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -14,7 +15,11 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const fetchAndDetectCurrentSemester = useSemesterStore(
     (state) => state.fetchAndDetectCurrentSemester
   );
+  const currentSemester = useSemesterStore((state) => state.currentSemester);
   const fetchSettings = useSettingStore((state) => state.fetchSettings);
+  const fetchTransactionsBySemester = useTransactionStore(
+    (state) => state.fetchTransactionsBySemester
+  );
 
   // Fetch and detect current semester when user is authenticated
   // Also load all settings
@@ -24,6 +29,13 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
       fetchSettings();
     }
   }, [isAuthenticated, fetchAndDetectCurrentSemester, fetchSettings]);
+
+  // Fetch transactions after current semester is detected
+  useEffect(() => {
+    if (isAuthenticated && currentSemester?.id) {
+      fetchTransactionsBySemester(currentSemester.id);
+    }
+  }, [isAuthenticated, currentSemester?.id, fetchTransactionsBySemester]);
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;

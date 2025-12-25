@@ -12,7 +12,7 @@ export interface TransactionInfo {
   id: number;
   userId: number;
   semesterId: number;
-  status: "PAID" | "OVERDUE";
+  status: "paid" | "overdue";
   value: number;
   paymentDate: string;
 }
@@ -28,6 +28,11 @@ export interface GetTransactionsResponse {
   data: TransactionInfo[];
 }
 
+export interface GetTransactionsParams {
+  semester_id?: number;
+  user_id?: number;
+}
+
 export const transactionService = {
   createTransaction: async (
     data: CreateTransactionRequest
@@ -39,8 +44,13 @@ export const transactionService = {
     return response.data;
   },
 
-  getTransactions: async (): Promise<GetTransactionsResponse> => {
-    const response = await api.get<GetTransactionsResponse>("/transactions/all");
+  getTransactions: async (
+    params?: GetTransactionsParams
+  ): Promise<GetTransactionsResponse> => {
+    const response = await api.get<GetTransactionsResponse>(
+      "/transactions/all",
+      { params }
+    );
     return response.data;
   },
 
@@ -53,4 +63,3 @@ export const transactionService = {
     return response.data;
   }
 };
-

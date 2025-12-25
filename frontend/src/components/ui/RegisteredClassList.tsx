@@ -10,6 +10,7 @@ import {
 import { Badge } from "./Badge";
 import { classService } from "../../services/class.service";
 import type { RegisteredClassInfo } from "../../hooks/useRegisteredClasses";
+import { useTransactionStore } from "../../stores/useTransactionStore";
 
 interface RegisteredClassListProps {
   classes: RegisteredClassInfo[];
@@ -65,6 +66,9 @@ export function RegisteredClassList({
   classes,
   onClassCancelled
 }: RegisteredClassListProps) {
+  const { hasPaidCurrentSemester } = useTransactionStore(
+    (state) => state.hasPaidCurrentSemester
+  );
   const [cancellingId, setCancellingId] = useState<number | null>(null);
 
   const handleCancelClass = async (classId: number, courseTitle: string) => {
@@ -145,16 +149,20 @@ export function RegisteredClassList({
                     </Badge>
                   )}
                 </div>
-                <button
-                  className="cancel-class-btn"
-                  onClick={() => handleCancelClass(cls.id, course.courseTitle)}
-                  disabled={cancellingId === cls.id}
-                >
-                  <CancelIcon className="size-4" />
-                  <span>
-                    {cancellingId === cls.id ? "Đang huỷ..." : "Huỷ lớp"}
-                  </span>
-                </button>
+                {hasPaidCurrentSemester && (
+                  <button
+                    className="cancel-class-btn"
+                    onClick={() =>
+                      handleCancelClass(cls.id, course.courseTitle)
+                    }
+                    disabled={cancellingId === cls.id}
+                  >
+                    <CancelIcon className="size-4" />
+                    <span>
+                      {cancellingId === cls.id ? "Đang huỷ..." : "Huỷ lớp"}
+                    </span>
+                  </button>
+                )}
               </div>
 
               <div className="class-card-content">
