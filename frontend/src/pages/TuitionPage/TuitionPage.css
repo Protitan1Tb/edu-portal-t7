@@ -1,0 +1,317 @@
+@reference "tailwindcss";
+
+/* ============================================
+   TUITION PAGE STYLES
+   ============================================ */
+
+.tuition-page {
+  @apply min-h-screen relative overflow-hidden;
+  background: linear-gradient(135deg, #f0f9ff 0%, #fdf4ff 50%, #fef3c7 100%);
+}
+
+.tuition-container {
+  @apply min-h-screen flex flex-col relative z-1;
+}
+
+.tuition-main {
+  @apply flex-1 p-6 flex flex-col gap-6 max-w-4xl mx-auto w-full;
+  animation: fadeInUp 0.5s ease-out 0.2s both;
+}
+
+/* ============================================
+   TUITION INFO CARD
+   ============================================ */
+
+.tuition-info-card {
+  @apply p-8;
+}
+
+.tuition-header {
+  @apply mb-8 pb-6 border-b border-slate-100;
+}
+
+.tuition-title {
+  @apply text-2xl font-bold text-slate-800 mb-1;
+}
+
+.tuition-subtitle {
+  @apply text-base text-slate-500;
+}
+
+/* ============================================
+   COURSE DETAILS SECTION
+   ============================================ */
+
+.course-details-section {
+  @apply mb-8;
+}
+
+.section-label {
+  @apply text-sm font-medium text-slate-500 mb-4;
+}
+
+.course-items {
+  @apply flex flex-col gap-4;
+}
+
+.course-item {
+  @apply flex items-center justify-between py-4 border-b border-slate-100 last:border-b-0;
+}
+
+.course-item-info {
+  @apply flex flex-col gap-1;
+}
+
+.course-item-name {
+  @apply flex items-center gap-3 flex-wrap;
+}
+
+.course-item-title {
+  @apply text-base font-semibold text-slate-800;
+}
+
+.course-item-code {
+  @apply px-2 py-0.5 bg-slate-100 rounded text-sm font-medium text-slate-600;
+}
+
+.class-type-badge {
+  @apply px-2.5 py-0.5 rounded-full text-xs font-bold text-white;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+}
+
+.course-item-credits {
+  @apply text-sm text-slate-500 mt-1;
+}
+
+.course-item-price {
+  @apply text-lg font-bold text-slate-800 whitespace-nowrap;
+}
+
+.empty-courses {
+  @apply text-center py-8 text-slate-500;
+}
+
+/* ============================================
+   DISCOUNT SECTION
+   ============================================ */
+
+.discount-section {
+  @apply mb-8 p-5 rounded-2xl bg-emerald-50/50 border border-emerald-100;
+}
+
+.discount-section .section-label {
+  @apply text-emerald-700 mb-4;
+}
+
+.discount-items {
+  @apply flex flex-col gap-3 mb-4;
+}
+
+.discount-item {
+  @apply flex items-center justify-between py-2;
+}
+
+.discount-item-name {
+  @apply flex items-center gap-2 text-sm text-slate-700;
+}
+
+.discount-check-icon {
+  @apply text-emerald-500;
+}
+
+.discount-item-percent {
+  @apply text-sm font-semibold text-emerald-600;
+}
+
+.discount-total {
+  @apply flex items-center justify-between pt-4 border-t border-emerald-200;
+}
+
+.discount-total span:first-child {
+  @apply text-sm font-medium text-slate-600;
+}
+
+.discount-total-value {
+  @apply text-base font-bold text-emerald-600;
+}
+
+/* ============================================
+   SUMMARY SECTION
+   ============================================ */
+
+.summary-section {
+  @apply mb-8 py-6 border-t border-slate-200;
+}
+
+.summary-row {
+  @apply flex items-center justify-between py-2;
+}
+
+.summary-label {
+  @apply text-base text-slate-600;
+}
+
+.summary-value {
+  @apply text-lg font-semibold text-slate-700;
+}
+
+.summary-row--total {
+  @apply pt-4 mt-2 border-t border-slate-200;
+}
+
+.summary-row--total .summary-label {
+  @apply text-lg font-bold text-slate-800;
+}
+
+.summary-value--total {
+  @apply text-2xl font-bold;
+  color: #1d4ed8;
+}
+
+/* ============================================
+   PAYMENT INFO CARD
+   ============================================ */
+
+.payment-info-card {
+  @apply p-6 rounded-2xl mb-8;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 1px solid #93c5fd;
+}
+
+.payment-info-title {
+  @apply text-base font-bold text-slate-800 mb-4;
+}
+
+.payment-info-content {
+  @apply flex flex-col gap-2;
+}
+
+.payment-info-row {
+  @apply flex flex-wrap gap-2;
+}
+
+.payment-info-label {
+  @apply text-sm font-semibold text-blue-800 min-w-[120px];
+}
+
+.payment-info-value {
+  @apply text-sm text-slate-700;
+}
+
+.payment-info-value--code {
+  @apply font-mono font-semibold text-blue-700;
+}
+
+/* ============================================
+   PAYMENT ACTION SECTION
+   ============================================ */
+
+.payment-action-section {
+  @apply flex justify-center;
+}
+
+.payment-button {
+  @apply flex items-center gap-3 px-8 py-4 rounded-2xl text-white font-bold text-lg cursor-pointer transition-all duration-300;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow: 0 6px 24px rgba(37, 99, 235, 0.35);
+  border: none;
+}
+
+.payment-button:hover:not(:disabled) {
+  @apply -translate-y-1;
+  box-shadow: 0 10px 32px rgba(37, 99, 235, 0.45);
+}
+
+.payment-button:active:not(:disabled) {
+  @apply translate-y-0;
+}
+
+.payment-button:disabled {
+  @apply opacity-70 cursor-not-allowed;
+  transform: none;
+}
+
+.payment-spinner {
+  @apply w-5 h-5 border-3 border-white/30 border-t-white rounded-full animate-spin;
+}
+
+.payment-success {
+  @apply flex items-center gap-3 px-8 py-4 rounded-2xl text-white font-bold text-lg;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 6px 24px rgba(5, 150, 105, 0.35);
+}
+
+/* ============================================
+   LOADING STATE
+   ============================================ */
+
+.loading-state {
+  @apply flex flex-col items-center justify-center py-12 text-slate-500;
+}
+
+.loading-spinner {
+  @apply w-8 h-8 border-3 border-slate-200 border-t-fuchsia-500 rounded-full animate-spin mb-4;
+}
+
+/* ============================================
+   HELP BUTTON
+   ============================================ */
+
+.help-button {
+  @apply fixed bottom-6 right-6 w-12 h-12 rounded-full flex items-center justify-center text-white cursor-pointer transition-all duration-300 z-50;
+  background: var(--primary-gradient);
+  box-shadow: 0 4px 20px oklch(0.627 0.265 303.9 / 0.4);
+  border: none;
+}
+
+.help-button:hover {
+  @apply -translate-y-1;
+  box-shadow: 0 6px 25px oklch(0.627 0.265 303.9 / 0.5);
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================ */
+
+@media (max-width: 768px) {
+  .tuition-main {
+    @apply px-4;
+  }
+
+  .tuition-info-card {
+    @apply p-5;
+  }
+
+  .tuition-title {
+    @apply text-xl;
+  }
+
+  .course-item {
+    @apply flex-col items-start gap-3;
+  }
+
+  .course-item-price {
+    @apply text-base;
+  }
+
+  .summary-value--total {
+    @apply text-xl;
+  }
+
+  .payment-button {
+    @apply w-full justify-center text-base px-6 py-3;
+  }
+
+  .payment-success {
+    @apply w-full justify-center text-base px-6 py-3;
+  }
+
+  .payment-info-row {
+    @apply flex-col gap-0;
+  }
+
+  .payment-info-label {
+    @apply min-w-0;
+  }
+}
+

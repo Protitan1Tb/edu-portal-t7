@@ -10,6 +10,7 @@ import { policyRouter } from './policy.route';
 import { semesterRouter } from './semester.route';
 import { transactionRouter } from './transaction.route';
 import { settingRouter } from './setting.route';
+import { transactionRouter } from './transaction.route';
 
 const apiRouter = Router();
 
@@ -30,5 +31,7 @@ apiRouter.use(PATHS.Semesters.Base, checkTokenMiddleware, semesterRouter);
 apiRouter.use(PATHS.Transaction.Base, checkTokenMiddleware, transactionRouter);
 
 apiRouter.use(PATHS.Settings.Base, checkTokenMiddleware, settingRouter);
+
+apiRouter.use(PATHS.Transactions.Base, checkTokenMiddleware, transactionRouter);
 
 export default apiRouter;

@@ -41,6 +41,7 @@ export default {
     Update: '/update/:id',
     Delete: '/delete/:id',
     Get: '/all',
+    GetByUser: '/user/:userId',
   },
   Semesters: {
     Base: '/semesters',
@@ -61,5 +62,11 @@ export default {
     Update: '/:name',
     UpdateBulk: '/bulk',
     Delete: '/:name',
+  },
+  Transactions: {
+    Base: '/transactions',
+    Create: '/create',
+    Get: '/all',
+    GetByUser: '/user/:userId',
   },
 } as const;

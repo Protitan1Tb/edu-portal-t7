@@ -3,6 +3,7 @@ import { Routes, Route, Navigate } from "react-router";
 import LoginPage from "./pages/LoginPage";
 import DashboardPage from "./pages/DashboardPage";
 import CoursesPage from "./pages/CoursesPage";
+import TuitionPage from "./pages/TuitionPage";
 import { useAuthStore } from "./stores/useAuthStore";
 import { useSemesterStore } from "./stores/useSemesterStore";
 import { useSettingStore } from "./stores/useSettingStore";
@@ -66,6 +67,14 @@ function App() {
         element={
           <ProtectedRoute>
             <CoursesPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/tuition"
+        element={
+          <ProtectedRoute>
+            <TuitionPage />
           </ProtectedRoute>
         }
       />

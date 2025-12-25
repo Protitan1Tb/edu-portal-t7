@@ -51,6 +51,13 @@ export const policyService = {
     return response.data;
   },
 
+  getPoliciesByUser: async (userId: number): Promise<GetListPoliciesResponse> => {
+    const response = await api.get<GetListPoliciesResponse>(
+      `/policies/user/${userId}`
+    );
+    return response.data;
+  },
+
   updatePolicy: async (
     id: number,
     data: UpdatePolicyRequest

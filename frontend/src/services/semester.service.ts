@@ -85,4 +85,3 @@ export const semesterService = {
     return response.data;
   }
 };
-

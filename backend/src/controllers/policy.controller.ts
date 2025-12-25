@@ -1,4 +1,4 @@
-import { policyRepo } from '@src/repos/data-source';
+import { policyRepo, userPoliciesRepo } from '@src/repos/data-source';
 import { IReq, IRes } from '@src/routes/common/types';
 
 export const createPolicy = async (req: IReq, res: IRes) => {
@@ -74,5 +74,24 @@ export const getListPolicy = async (req: IReq, res: IRes) => {
   } catch (error) {
     console.error(error);
     return res.status(500).json({ message: 'Error during server get list policy' });
+  }
+};
+
+export const getPoliciesByUser = async (req: IReq, res: IRes) => {
+  try {
+    const { userId } = req.params;
+
+    const userPolicies = await userPoliciesRepo.find({
+      where: { userId: Number(userId) },
+      relations: ['policy'],
+    });
+
+    const policies = userPolicies
+      .filter((up) => up.policy)
+      .map((up) => up.policy);
+
+    return res.json({ data: policies });
+  } catch (error) {
+    return res.status(500).json({ message: 'Error fetching user policies' });
   }
 };

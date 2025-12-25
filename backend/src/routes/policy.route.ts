@@ -21,3 +21,4 @@ policyRouter.put(
 
 policyRouter.delete(PATHS.Policies.Delete, PolicyController.deletePolicy);
 policyRouter.get(PATHS.Policies.Get, PolicyController.getListPolicy);
+policyRouter.get(PATHS.Policies.GetByUser, PolicyController.getPoliciesByUser);
