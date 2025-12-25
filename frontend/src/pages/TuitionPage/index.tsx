@@ -184,7 +184,8 @@ export default function TuitionPage() {
             await transactionService.createTransaction({
               user_id: Number(user.id),
               semester_id: currentSemester.id,
-              value: calculations.total
+              value: calculations.total,
+              status: "paid"
             });
           }
           setPaymentSuccess(true);

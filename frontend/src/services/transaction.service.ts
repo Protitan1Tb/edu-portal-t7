@@ -5,6 +5,7 @@ export interface CreateTransactionRequest {
   user_id: number;
   semester_id: number;
   value: number;
+  status: "paid" | "overdue";
 }
 
 // Response types
