@@ -66,7 +66,7 @@ export function RegisteredClassList({
   classes,
   onClassCancelled
 }: RegisteredClassListProps) {
-  const { hasPaidCurrentSemester } = useTransactionStore(
+  const hasPaidCurrentSemester = useTransactionStore(
     (state) => state.hasPaidCurrentSemester
   );
   const [cancellingId, setCancellingId] = useState<number | null>(null);
@@ -149,7 +149,7 @@ export function RegisteredClassList({
                     </Badge>
                   )}
                 </div>
-                {hasPaidCurrentSemester && (
+                {!hasPaidCurrentSemester && (
                   <button
                     className="cancel-class-btn"
                     onClick={() =>

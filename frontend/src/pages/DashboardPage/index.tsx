@@ -19,10 +19,14 @@ import type { CourseType } from "../../types/class";
 import "./DashboardPage.css";
 import { useSemesterStore } from "../../stores/useSemesterStore";
 import { useSettingStore } from "../../stores/useSettingStore";
+import { useTransactionStore } from "../../stores/useTransactionStore";
 
 export default function DashboardPage() {
   // get semester from store
   const currentSemester = useSemesterStore((state) => state.currentSemester);
+  const hasPaidCurrentSemester = useTransactionStore(
+    (state) => state.hasPaidCurrentSemester
+  );
   const settings = useSettingStore((state) => state.settings);
   const [activeCourseType, setActiveCourseType] =
     useState<CourseType>("required");
@@ -206,7 +210,7 @@ export default function DashboardPage() {
                       type="button"
                       className="register-btn register-btn--primary"
                       onClick={handleSubmitRegistration}
-                      disabled={isSubmitting}
+                      disabled={isSubmitting || hasPaidCurrentSemester}
                     >
                       <CheckIcon className="size-5" />
                       <span>

@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { transactionService } from "../services/transaction.service";
 import type { TransactionInfo } from "../services/transaction.service";
+import { useAuthStore } from "./useAuthStore";
 
 interface TransactionState {
   transactions: TransactionInfo[];
@@ -19,6 +20,8 @@ export const useTransactionStore = create<TransactionState>()((set) => ({
 
   fetchTransactionsBySemester: async (semesterId: number) => {
     set({ isLoading: true, error: null });
+    // get user from another store
+    const user = useAuthStore.getState().user;
 
     try {
       const response = await transactionService.getTransactions({
@@ -28,7 +31,9 @@ export const useTransactionStore = create<TransactionState>()((set) => ({
       const transactions = response.data;
       // Check if there's any paid transaction for this semester
       const hasPaid = transactions.some(
-        (transaction) => transaction.status === "paid"
+        (transaction) =>
+          transaction.status.toLowerCase() === "paid" &&
+          transaction.userId === Number(user?.id)
       );
 
       set({

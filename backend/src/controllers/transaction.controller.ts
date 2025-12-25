@@ -79,6 +79,7 @@ export const getTransactionBySemester = async (req: IReq, res: IRes) => {
         paymentDate: 'DESC',
       },
     });
+    console.log('------1');
 
     return res.json({
       message: 'Get transactions successfully',

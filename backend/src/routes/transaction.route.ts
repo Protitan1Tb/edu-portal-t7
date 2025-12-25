@@ -6,11 +6,10 @@ import { createTransactionSchema } from '@src/common/schema';
 
 export const transactionRouter = Router();
 
-transactionRouter.get(PATHS.Transactions.Get, TransactionController.getTransactions);
+transactionRouter.get(PATHS.Transactions.Get, TransactionController.getTransactionBySemester);
 transactionRouter.get(PATHS.Transactions.GetByUser, TransactionController.getTransactionsByUser);
 transactionRouter.post(
   PATHS.Transactions.Create,
   validateSchema(EFromDataType.Body, createTransactionSchema),
   TransactionController.createTransaction,
 );
-transactionRouter.get(PATHS.Transactions.Get, TransactionController.getTransactionBySemester);
