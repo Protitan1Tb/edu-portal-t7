@@ -13,6 +13,8 @@ import {
 import { useClasses, extractDepartments } from "../../hooks/useClasses";
 import { useClassFilters } from "../../hooks/useClassFilters";
 import { useClassRegistration } from "../../hooks/useClassRegistration";
+import { useAuthStore } from "../../stores/useAuthStore";
+import { classService } from "../../services/class.service";
 import type { CourseType } from "../../types/class";
 import "./DashboardPage.css";
 
@@ -34,8 +36,13 @@ export default function DashboardPage() {
     getSelectedClassForCourse,
     selectedCount,
     clearAll,
-    selectedClasses
+    selectedClasses,
+    getSelectedList
   } = useClassRegistration();
+
+  // Submission state
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const user = useAuthStore((state) => state.user);
 
   // Calculate total credits for selected classes
   const selectedCredits = useMemo(() => {
@@ -64,6 +71,53 @@ export default function DashboardPage() {
   // Handle class selection
   const handleSelectClass = (courseId: number, classId: number) => {
     toggleClass(courseId, classId);
+  };
+
+  // Handle submit registration
+  const handleSubmitRegistration = async () => {
+    if (!user) {
+      alert("Vui lòng đăng nhập để đăng ký lớp học");
+      return;
+    }
+
+    const selectedList = getSelectedList();
+    if (selectedList.length === 0) {
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const results = await Promise.allSettled(
+        selectedList.map((item) =>
+          classService.registerClass({
+            student_id: Number(user.id),
+            class_id: item.classId
+          })
+        )
+      );
+
+      const successCount = results.filter(
+        (r) => r.status === "fulfilled"
+      ).length;
+      const failCount = results.filter((r) => r.status === "rejected").length;
+
+      if (failCount === 0) {
+        alert(`Đăng ký thành công ${successCount} lớp học!`);
+        clearAll();
+      } else if (successCount > 0) {
+        alert(
+          `Đăng ký thành công ${successCount} lớp học. ${failCount} lớp đăng ký thất bại.`
+        );
+      } else {
+        alert("Đăng ký thất bại. Vui lòng thử lại sau.");
+      }
+    } catch (error) {
+      console.error("Registration error:", error);
+      alert("Có lỗi xảy ra khi đăng ký. Vui lòng thử lại sau.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   // Render content based on active tab
@@ -162,9 +216,13 @@ export default function DashboardPage() {
                     <button
                       type="button"
                       className="register-btn register-btn--primary"
+                      onClick={handleSubmitRegistration}
+                      disabled={isSubmitting}
                     >
                       <CheckIcon className="size-5" />
-                      <span>Gửi phiếu đăng ký</span>
+                      <span>
+                        {isSubmitting ? "Đang xử lý..." : "Gửi phiếu đăng ký"}
+                      </span>
                     </button>
                   </div>
                 </div>
