@@ -5,12 +5,12 @@ import { FilterPanel } from "../../components/ui/FilterPanel";
 import { CourseTabs } from "../../components/ui/CourseTabs";
 import { CourseTypeSection } from "../../components/ui/CourseTypeSection";
 import { CourseCard } from "../../components/ui/CourseCard";
-import { QuestionMarkCircleIcon } from "../../components/ui/Icons";
 import {
-  useClasses,
-  extractLecturers,
-  extractDepartments
-} from "../../hooks/useClasses";
+  QuestionMarkCircleIcon,
+  XCircleIcon,
+  CheckIcon
+} from "../../components/ui/Icons";
+import { useClasses, extractDepartments } from "../../hooks/useClasses";
 import { useClassFilters } from "../../hooks/useClassFilters";
 import { useClassRegistration } from "../../hooks/useClassRegistration";
 import type { CourseType } from "../../types/class";
@@ -29,8 +29,29 @@ export default function DashboardPage() {
     useClassFilters(courses);
 
   // Class selection management
-  const { toggleClass, isClassSelected, getSelectedClassForCourse } =
-    useClassRegistration();
+  const {
+    toggleClass,
+    getSelectedClassForCourse,
+    selectedCount,
+    clearAll,
+    selectedClasses
+  } = useClassRegistration();
+
+  // Calculate total credits for selected classes
+  const selectedCredits = useMemo(() => {
+    let totalCredits = 0;
+    selectedClasses.forEach((_, courseId) => {
+      const course = courses.find((c) => c.id === courseId);
+      if (course) {
+        totalCredits += course.credits;
+      }
+    });
+    return totalCredits;
+  }, [selectedClasses, courses]);
+
+  // Simulated current credits and max credits
+  const currentCredits = 5;
+  const maxCredits = 24;
 
   // Extract filter options from data
   const departments = useMemo(() => extractDepartments(courses), [courses]);
@@ -100,17 +121,54 @@ export default function DashboardPage() {
               <p>Không tìm thấy môn học phù hợp với bộ lọc.</p>
             </div>
           ) : (
-            <div className="course-cards">
-              {currentCourses.map((course) => (
-                <CourseCard
-                  key={course.id}
-                  course={course}
-                  selectedClassId={getSelectedClassForCourse(course.id)}
-                  onSelectClass={(classId) =>
-                    handleSelectClass(course.id, classId)
-                  }
-                />
-              ))}
+            <div>
+              <div className="course-cards">
+                {currentCourses.map((course) => (
+                  <CourseCard
+                    key={course.id}
+                    course={course}
+                    selectedClassId={getSelectedClassForCourse(course.id)}
+                    onSelectClass={(classId) =>
+                      handleSelectClass(course.id, classId)
+                    }
+                  />
+                ))}
+              </div>
+              {/* Registration Summary Bar */}
+              {selectedCount > 0 && (
+                <div className="register-button-container">
+                  <div className="register-summary">
+                    <p className="register-summary-primary">
+                      Đã chọn:{" "}
+                      <span className="register-highlight">
+                        {selectedCount} lớp học
+                      </span>{" "}
+                      ({selectedCredits} tín chỉ)
+                    </p>
+                    <p className="register-summary-secondary">
+                      Tổng số tín chỉ sau khi đăng ký:{" "}
+                      {currentCredits + selectedCredits}/{maxCredits} TC
+                    </p>
+                  </div>
+                  <div className="register-actions">
+                    <button
+                      type="button"
+                      className="register-btn register-btn--secondary"
+                      onClick={clearAll}
+                    >
+                      <XCircleIcon className="size-5" />
+                      <span>Bỏ chọn tất cả</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="register-btn register-btn--primary"
+                    >
+                      <CheckIcon className="size-5" />
+                      <span>Gửi phiếu đăng ký</span>
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </section>

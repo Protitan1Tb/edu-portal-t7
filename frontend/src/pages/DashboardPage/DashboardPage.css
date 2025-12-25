@@ -354,6 +354,59 @@
 }
 
 /* ============================================
+   REGISTER BUTTON CONTAINER
+   ============================================ */
+
+.register-button-container {
+  @apply flex items-center justify-between mt-8 p-5 rounded-2xl border border-slate-200;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.register-summary {
+  @apply flex flex-col gap-1;
+}
+
+.register-summary-primary {
+  @apply text-base font-semibold text-slate-800;
+}
+
+.register-highlight {
+  @apply text-blue-600;
+}
+
+.register-summary-secondary {
+  @apply text-sm text-slate-500;
+}
+
+.register-actions {
+  @apply flex items-center gap-3;
+}
+
+.register-btn {
+  @apply flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-300 border-2;
+}
+
+.register-btn--secondary {
+  @apply bg-white text-slate-600 border-slate-200;
+}
+
+.register-btn--secondary:hover {
+  @apply bg-slate-50 border-slate-300 text-slate-700;
+}
+
+.register-btn--primary {
+  @apply text-white border-blue-500;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+}
+
+.register-btn--primary:hover {
+  @apply -translate-y-0.5;
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.45);
+}
+
+/* ============================================
    EMPTY STATES
    ============================================ */
 
@@ -441,5 +494,17 @@
 
   .course-tab {
     @apply px-3 py-2 text-xs whitespace-nowrap;
+  }
+
+  .register-button-container {
+    @apply flex-col gap-4 items-stretch text-center;
+  }
+
+  .register-actions {
+    @apply w-full flex-col;
+  }
+
+  .register-btn {
+    @apply w-full justify-center;
   }
 }
