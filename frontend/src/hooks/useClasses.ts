@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { classService, type ClassItem } from "../services/class.service";
+import { useAuthStore } from "../stores/useAuthStore";
 import {
   type CourseWithClasses,
   type CourseType,
@@ -38,7 +39,8 @@ function getScheduleDay(classId: number): number {
 
 // Transform API data to CourseWithClasses
 function transformToCoursesWithClasses(
-  classes: ClassItem[]
+  classes: ClassItem[],
+  currentUserId?: number
 ): CourseWithClasses[] {
   const courseMap = new Map<number, CourseWithClasses>();
 
@@ -56,13 +58,26 @@ function transformToCoursesWithClasses(
         credits: Math.floor(classItem.course.price / 1000000), // Approximate credits
         type: getCourseType(classItem.course.code),
         department: getDepartment(classItem.course.code),
-        classes: []
+        classes: [],
+        registeredClassId: undefined
       });
     }
 
     const course = courseMap.get(courseId)!;
     const status: ClassStatus =
       classItem.currentRegisteredStudents >= classItem.count ? "full" : "open";
+
+    // Check if current user is registered for this class
+    const isRegistered = currentUserId
+      ? classItem.classStudents?.some(
+          (student) => student.studentId === currentUserId
+        ) ?? false
+      : false;
+
+    // If user is registered for this class, mark it in the course
+    if (isRegistered) {
+      course.registeredClassId = classItem.id;
+    }
 
     course.classes.push({
       id: classItem.id,
@@ -81,7 +96,8 @@ function transformToCoursesWithClasses(
       },
       currentStudents: classItem.currentRegisteredStudents,
       maxStudents: classItem.count,
-      status
+      status,
+      isRegistered
     });
   });
 
@@ -99,6 +115,7 @@ export function useClasses(semesterId?: number): UseClassesResult {
   const [rawClasses, setRawClasses] = useState<ClassItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const user = useAuthStore((state) => state.user);
 
   const fetchClasses = async () => {
     setIsLoading(true);
@@ -120,9 +137,10 @@ export function useClasses(semesterId?: number): UseClassesResult {
     fetchClasses();
   }, [semesterId]);
 
+  const currentUserId = user ? Number(user.id) : undefined;
   const courses = useMemo(
-    () => transformToCoursesWithClasses(rawClasses),
-    [rawClasses]
+    () => transformToCoursesWithClasses(rawClasses, currentUserId),
+    [rawClasses, currentUserId]
   );
 
   return {

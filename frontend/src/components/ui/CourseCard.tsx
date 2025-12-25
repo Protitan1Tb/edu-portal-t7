@@ -1,5 +1,6 @@
 import { Badge } from "./Badge";
 import { ClassOption } from "./ClassOption";
+import { CheckCircleIcon } from "./Icons";
 import type { CourseWithClasses, CourseType } from "../../types/class";
 
 interface CourseCardProps {
@@ -20,6 +21,7 @@ export function CourseCard({
   onSelectClass
 }: CourseCardProps) {
   const classCount = course.classes.length;
+  const hasRegisteredClass = course.registeredClassId !== undefined;
 
   return (
     <div className="course-card card">
@@ -46,9 +48,20 @@ export function CourseCard({
               classInfo={classInfo}
               isSelected={selectedClassId === classInfo.id}
               onSelect={() => onSelectClass(classInfo.id)}
+              isDisabledByCourseRegistration={
+                hasRegisteredClass && classInfo.id !== course.registeredClassId
+              }
             />
           ))}
         </div>
+
+        {/* Notice when user has already registered for this course */}
+        {hasRegisteredClass && (
+          <div className="course-registered-notice">
+            <CheckCircleIcon className="size-4" />
+            <span>Đã đăng ký môn này</span>
+          </div>
+        )}
       </div>
     </div>
   );

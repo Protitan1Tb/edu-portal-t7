@@ -56,6 +56,7 @@ export interface CourseWithClasses {
   type: CourseType;
   department: string;
   classes: ClassInfo[];
+  registeredClassId?: number; // The class ID that current user has registered for this course
 }
 
 // Class info for display
@@ -77,6 +78,7 @@ export interface ClassInfo {
   currentStudents: number;
   maxStudents: number;
   status: ClassStatus;
+  isRegistered?: boolean; // Whether current user has registered for this class
 }
 
 // Tab configuration

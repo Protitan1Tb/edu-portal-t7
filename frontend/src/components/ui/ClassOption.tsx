@@ -3,14 +3,17 @@ import {
   ClockIcon,
   BuildingOfficeIcon,
   MapPinIcon,
-  UsersIcon
+  UsersIcon,
+  CheckCircleIcon
 } from "./Icons";
+import { Badge } from "./Badge";
 import { type ClassInfo, WEEKDAY_NAMES } from "../../types/class";
 
 interface ClassOptionProps {
   classInfo: ClassInfo;
   isSelected: boolean;
   onSelect: () => void;
+  isDisabledByCourseRegistration?: boolean; // Other class in same course is registered
 }
 
 function getSessionTime(session: number, type: "start" | "end"): string {
@@ -34,9 +37,11 @@ function getSessionTime(session: number, type: "start" | "end"): string {
 export function ClassOption({
   classInfo,
   isSelected,
-  onSelect
+  onSelect,
+  isDisabledByCourseRegistration = false
 }: ClassOptionProps) {
-  const { schedule, room, currentStudents, maxStudents, status } = classInfo;
+  const { schedule, room, currentStudents, maxStudents, status, isRegistered } =
+    classInfo;
 
   const dayName = WEEKDAY_NAMES[schedule.day] || `Thứ ${schedule.day}`;
   const timeRange = `${getSessionTime(
@@ -44,26 +49,49 @@ export function ClassOption({
     "start"
   )} - ${getSessionTime(schedule.toSession, "end")}`;
   const isFull = status === "full";
+  const isAlmostFull =
+    !isFull && currentStudents / maxStudents >= 0.8 && currentStudents > 0;
   const locationName = `Toà nhà ${room.block} - Phòng ${room.code.replace(
     room.block,
     ""
   )}`;
 
+  // Disable if: full, registered for another class in course, or this class is already registered
+  const isDisabled = isFull || isDisabledByCourseRegistration || isRegistered;
+
   return (
     <div
       className={`class-option ${isSelected ? "class-option--selected" : ""} ${
         isFull ? "class-option--full" : ""
+      } ${isRegistered ? "class-option--registered" : ""} ${
+        isDisabledByCourseRegistration && !isRegistered
+          ? "class-option--disabled"
+          : ""
       }`}
-      onClick={!isFull ? onSelect : undefined}
+      onClick={!isDisabled ? onSelect : undefined}
     >
       <div className="class-option-checkbox">
         <input
           type="checkbox"
-          checked={isSelected}
+          checked={isSelected || isRegistered}
           onChange={onSelect}
-          disabled={isFull}
+          disabled={isDisabled}
           className="class-checkbox"
         />
+      </div>
+
+      <div className="class-option-badges">
+        {isRegistered && (
+          <Badge variant="success" size="sm" className="badge-registered">
+            <CheckCircleIcon className="size-3" />
+            <span>Đã đăng ký</span>
+          </Badge>
+        )}
+        {isAlmostFull && !isRegistered && (
+          <Badge variant="warning" size="sm" className="badge-almost-full">
+            <span>Sắp đầy</span>
+          </Badge>
+        )}
       </div>
 
       <div className="class-option-content">

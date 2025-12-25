@@ -32,6 +32,13 @@ export interface SemesterInfo {
   toYear: number;
 }
 
+export interface StudentClassInfo {
+  id: number;
+  studentId: number;
+  classId: number;
+  student?: UserInfo;
+}
+
 // Request types
 export interface CreateClassRequest {
   course_id: number;
@@ -74,6 +81,7 @@ export interface ClassItem {
   lecturer?: UserInfo;
   room?: RoomInfo;
   semester?: SemesterInfo;
+  classStudents?: StudentClassInfo[];
   currentRegisteredStudents: number;
 }
 

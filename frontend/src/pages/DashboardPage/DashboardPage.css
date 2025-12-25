@@ -289,10 +289,10 @@
    ============================================ */
 
 .class-option {
-  @apply flex items-center gap-4 p-4 rounded-xl border-2 border-slate-200 bg-white cursor-pointer transition-all duration-300;
+  @apply flex flex-wrap items-center gap-4 p-4 rounded-xl border-2 border-slate-200 bg-white cursor-pointer transition-all duration-300;
 }
 
-.class-option:hover:not(.class-option--full) {
+.class-option:hover:not(.class-option--full):not(.class-option--registered):not(.class-option--disabled) {
   @apply border-fuchsia-300 bg-fuchsia-50/30;
 }
 
@@ -304,8 +304,36 @@
   @apply opacity-60 cursor-not-allowed bg-slate-50;
 }
 
+.class-option--registered {
+  @apply border-emerald-400 bg-emerald-50/50 cursor-default;
+}
+
+.class-option--registered .class-checkbox {
+  accent-color: #10b981;
+}
+
+.class-option--disabled {
+  @apply opacity-50 cursor-not-allowed bg-slate-50;
+}
+
 .class-option-checkbox {
   @apply shrink-0;
+}
+
+.class-option-badges {
+  @apply flex items-center gap-2 w-full order-first;
+}
+
+.class-option-badges:empty {
+  @apply hidden;
+}
+
+.badge-registered {
+  @apply flex items-center gap-1;
+}
+
+.badge-almost-full {
+  @apply flex items-center gap-1;
 }
 
 .class-checkbox {
@@ -351,6 +379,18 @@
 
 .slots-label {
   @apply text-xs text-slate-400;
+}
+
+/* ============================================
+   COURSE REGISTERED NOTICE
+   ============================================ */
+
+.course-registered-notice {
+  @apply flex items-center gap-2 mt-4 px-4 py-3 rounded-xl text-sm text-slate-600 bg-slate-50 border border-slate-200;
+}
+
+.course-registered-notice svg {
+  @apply text-slate-400;
 }
 
 /* ============================================
