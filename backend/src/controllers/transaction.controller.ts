@@ -61,3 +61,32 @@ export const getTransactionsByUser = async (req: IReq, res: IRes) => {
     return res.status(500).json({ message: 'Internal Server Error' });
   }
 };
+
+export const getTransactionBySemester = async (req: IReq, res: IRes) => {
+  try {
+    const { semester_id, user_id } = req.query;
+
+    const transactions = await transactionRepo.find({
+      where: {
+        semesterId: semester_id as number,
+        userId: (user_id as number) || req.user?.id,
+      },
+      relations: {
+        user: true,
+        semester: true,
+      },
+      order: {
+        paymentDate: 'DESC',
+      },
+    });
+
+    return res.json({
+      message: 'Get transactions successfully',
+      count: transactions.length,
+      data: transactions,
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: 'Internal Server Error' });
+  }
+};

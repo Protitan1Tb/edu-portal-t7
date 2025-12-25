@@ -48,12 +48,6 @@ export default {
     Get: '/all',
   },
 
-  Transaction: {
-    Base: '/transactions',
-    Create: '/create',
-    Get: '/all',
-  },
-
   Settings: {
     Base: '/settings',
     Get: '/all',
