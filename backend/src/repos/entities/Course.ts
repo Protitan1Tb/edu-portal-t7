@@ -4,6 +4,11 @@ import { Column, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColum
 import type { CourseResult } from './CourseResult';
 import type { Class } from './Class';
 
+export enum CourseType {
+  required = 'required',
+  general = 'general',
+  elective = 'elective',
+}
 @Entity({
   name: 'courses',
 })
@@ -42,6 +47,19 @@ export class Course {
     type: 'integer',
   })
   price: number;
+
+  @Column({
+    enum: CourseType,
+    default: CourseType.general,
+    type: 'enum',
+  })
+  type: CourseType;
+
+  @Column({
+    nullable: false,
+    type: 'integer',
+  })
+  credit: number;
 
   // Use string-based relation to avoid circular dependency
   @OneToMany('CourseResult', 'course')

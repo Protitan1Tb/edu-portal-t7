@@ -2,20 +2,23 @@ import { policyRepo } from '@src/repos/data-source';
 import { IReq, IRes } from '@src/routes/common/types';
 
 export const createPolicy = async (req: IReq, res: IRes) => {
-  const { name, discount_percent } = req.body;
+  try {
+    const { name, discount_percent } = req.body;
 
-  const newPolicy = policyRepo.create({
-    name,
-    discount_percent,
-  });
+    const newPolicy = policyRepo.create({
+      name,
+      discountPercent: discount_percent,
+    });
 
-  await policyRepo.save(newPolicy);
+    await policyRepo.save(newPolicy);
 
-  return res.json({
-    message: 'Policy created successfully',
-  });
+    return res.status(201).json({
+      message: 'Policy created successfully',
+    });
+  } catch (error) {
+    return res.status(500).json({ message: 'Internal Server Error' });
+  }
 };
-
 export const updatePolicy = async (req: IReq, res: IRes) => {
   try {
     const { id } = req.params;
@@ -27,7 +30,7 @@ export const updatePolicy = async (req: IReq, res: IRes) => {
       return res.status(404).json({ message: 'Policy not found' });
     }
 
-    Object.assign(policyExist, body);
+    policyExist.discountPercent = body.discount_percent;
 
     const savedPolicy = await policyRepo.save(policyExist);
     return res.json({

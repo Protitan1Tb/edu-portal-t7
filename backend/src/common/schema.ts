@@ -108,11 +108,10 @@ export const createCourseSchema = z.object({
       error: (iss) => (iss.input === undefined ? 'code is required' : 'code must be a string'),
     })
     .trim()
-    .regex(/^(?=.*[A-Z])(?=.*\d)[A-Z0-9]+$/, {
-      error:
-        'code must contain at least one uppercase letter and one digit, and no special characters',
-    })
-    .length(10, { error: 'code must be exactly 10 characters' }),
+    .max(8, { message: 'Mã code tối đa 8 ký tự' })
+    .regex(/^[A-Z]{4}[0-9]+$/, {
+      message: 'Mã code phải bắt đầu bằng 4 chữ in hoa và theo sau là các số (Ví dụ: ABCD1234)',
+    }),
   title: z
     .string({
       error: (iss) => (iss.input === undefined ? 'title is required' : 'title must be a string'),
@@ -214,7 +213,7 @@ export const createPolicySchema = z.object({
       error: (iss) => (iss.input === undefined ? 'name is required' : 'name must be a string'),
     })
     .trim()
-    .min(1, { message: 'name must not be empty' }), // Đảm bảo tên không rỗng
+    .min(1, { message: 'name must not be empty' }),
 
   discount_percent: z.coerce
     .number({
@@ -223,8 +222,8 @@ export const createPolicySchema = z.object({
           ? 'discount_percent is required'
           : 'discount_percent must be a number',
     })
-    .min(0, 'discount_percent must be positive or zero') // Không được âm
-    .max(100, 'discount_percent must be less than or equal to 100'), // Thường % sẽ max là 100
+    .min(0, 'discount_percent must be positive or zero')
+    .max(100, 'discount_percent must be less than or equal to 100'),
 });
 
-export const updatePolicySchema = createPolicySchema.partial();
+export const updatePolicySchema = createPolicySchema.omit({ name: true }).partial();
