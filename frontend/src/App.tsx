@@ -8,10 +8,11 @@ import { useAuthStore } from "./stores/useAuthStore";
 import { useSemesterStore } from "./stores/useSemesterStore";
 import { useSettingStore } from "./stores/useSettingStore";
 import { useTransactionStore } from "./stores/useTransactionStore";
+import AcademicDashboardPage from "./pages/AcedamicDashboardPage";
 
 // Protected route wrapper
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
-  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const { isAuthenticated } = useAuthStore((state) => state);
   const fetchAndDetectCurrentSemester = useSemesterStore(
     (state) => state.fetchAndDetectCurrentSemester
   );
@@ -56,6 +57,7 @@ function PublicRoute({ children }: { children: React.ReactNode }) {
 }
 
 function App() {
+  const { user } = useAuthStore((state) => state);
   return (
     <Routes>
       <Route
@@ -70,7 +72,11 @@ function App() {
         path="/dashboard"
         element={
           <ProtectedRoute>
-            <DashboardPage />
+            {user?.role === "academic" ? (
+              <AcademicDashboardPage />
+            ) : (
+              <DashboardPage />
+            )}
           </ProtectedRoute>
         }
       />

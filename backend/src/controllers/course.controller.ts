@@ -1,12 +1,8 @@
-import { createCourseSchema } from '@src/common/schema';
 import { courseRepo } from '@src/repos/data-source';
-import { Course } from '@src/repos/entities/Course';
 import { IReq, IRes } from '@src/routes/common/types';
-import { DeepPartial } from 'typeorm';
-import z from 'zod';
 
 export const createCourse = async (req: IReq, res: IRes) => {
-  const { code, title, content, parentCourseId, price, credit } = req.body;
+  const { code, title, content, parentCourseId, credit } = req.body;
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const payload: Record<string, any> = {
@@ -14,7 +10,6 @@ export const createCourse = async (req: IReq, res: IRes) => {
     title,
     content,
     parentCourseId,
-    price,
     credit,
   };
 

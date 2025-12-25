@@ -10,6 +10,7 @@ import { StudentClass } from './StudentClass';
 export enum UserRole {
   student = 'student',
   lecturer = 'lecturer',
+  academic = 'academic',
   accountant = 'accountant',
 }
 

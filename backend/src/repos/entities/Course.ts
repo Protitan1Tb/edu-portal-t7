@@ -43,12 +43,6 @@ export class Course {
   parentCourseId: number | null;
 
   @Column({
-    nullable: false,
-    type: 'integer',
-  })
-  price: number;
-
-  @Column({
     enum: CourseType,
     default: CourseType.general,
     type: 'enum',

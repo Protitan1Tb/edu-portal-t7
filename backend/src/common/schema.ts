@@ -117,10 +117,6 @@ export const createCourseSchema = z.object({
       error: (iss) => (iss.input === undefined ? 'title is required' : 'title must be a string'),
     })
     .trim()
-    .regex(/^[\p{Lu}][\p{L}\s]+$/u, {
-      message:
-        'Nội dung phải bắt đầu bằng chữ hoa, chỉ chứa chữ cái (Tiếng Việt/Anh) và khoảng trắng',
-    })
     .min(5, 'Nội dung quá ngắn'),
   content: z
     .string({
@@ -128,20 +124,10 @@ export const createCourseSchema = z.object({
         iss.input === undefined ? 'content is required' : 'content must be a string',
     })
     .trim()
-    .regex(/^[A-Z0-9\s]+$/, {
-      error: 'content must contain only uppercase letters and digits',
+    .regex(/^[a-zA-Z0-9\s]+$/, {
+      error: 'content must contain alphabet and digits',
     })
     .min(5, { error: 'content must be at least 5 characters long' }),
-  price: z.coerce
-    .number({
-      error: (iss) => (iss.input === undefined ? 'price is required' : 'price must be a number'),
-    })
-    .int('Price must be an integer') // Phải là số nguyên
-    .positive('Price must be positive') // Phải là số dương
-    // Kiểm tra 3 chữ số cuối là 0 (Số đó phải chia hết cho 1000)
-    .refine((val) => val % 1000 === 0, {
-      message: 'Price must end in 000 (e.g., 50000, 120000)',
-    }),
   parentCourseId: z
     .int('Parent Course  be an integer') // Phải là số nguyên
     .positive('Parent Course  be positive')
