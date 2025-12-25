@@ -4,7 +4,7 @@ import { useAuthStore } from "../../stores/useAuthStore";
 import "./LoginPage.css";
 import { authService } from "../../services/auth.service";
 
-type Role = "student" | "academic" | "finance";
+type Role = "student" | "academic" | "admin";
 
 interface RoleOption {
   id: Role;
@@ -54,7 +54,7 @@ const roleOptions: RoleOption[] = [
     )
   },
   {
-    id: "finance",
+    id: "admin",
     title: "Phòng Tài vụ",
     description: "Quản lý học phí & thanh toán",
     icon: (

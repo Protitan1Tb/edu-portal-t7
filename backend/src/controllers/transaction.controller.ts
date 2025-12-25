@@ -66,10 +66,12 @@ export const getTransactionBySemester = async (req: IReq, res: IRes) => {
   try {
     const { semester_id, user_id } = req.query;
 
+    const isStudent = req.user?.role === 'student';
+
     const transactions = await transactionRepo.find({
       where: {
         semesterId: semester_id as number,
-        userId: (user_id as number) || req.user?.id,
+        userId: (user_id as number) || isStudent ? req.user?.id : undefined,
       },
       relations: {
         user: true,

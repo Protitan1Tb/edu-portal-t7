@@ -18,7 +18,6 @@ import { classService } from "../../services/class.service";
 import type { CourseType } from "../../types/class";
 import "./DashboardPage.css";
 import { useSemesterStore } from "../../stores/useSemesterStore";
-import { useSettingStore } from "../../stores/useSettingStore";
 import { useTransactionStore } from "../../stores/useTransactionStore";
 
 export default function DashboardPage() {
@@ -27,7 +26,6 @@ export default function DashboardPage() {
   const hasPaidCurrentSemester = useTransactionStore(
     (state) => state.hasPaidCurrentSemester
   );
-  const settings = useSettingStore((state) => state.settings);
   const [activeCourseType, setActiveCourseType] =
     useState<CourseType>("required");
 

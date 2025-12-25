@@ -9,6 +9,7 @@ import { useSemesterStore } from "./stores/useSemesterStore";
 import { useSettingStore } from "./stores/useSettingStore";
 import { useTransactionStore } from "./stores/useTransactionStore";
 import AcademicDashboardPage from "./pages/AcedamicDashboardPage";
+import AdminDashboardPage from "./pages/AdminDashboardpage";
 
 // Protected route wrapper
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -74,6 +75,8 @@ function App() {
           <ProtectedRoute>
             {user?.role === "academic" ? (
               <AcademicDashboardPage />
+            ) : user?.role === "admin" ? (
+              <AdminDashboardPage />
             ) : (
               <DashboardPage />
             )}

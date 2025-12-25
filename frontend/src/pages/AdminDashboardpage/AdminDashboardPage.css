@@ -1,0 +1,448 @@
+@reference "tailwindcss";
+
+/* ============================================
+   ADMIN DASHBOARD PAGE STYLES
+   ============================================ */
+
+.admin-dashboard {
+  @apply min-h-screen relative overflow-hidden;
+  background: linear-gradient(135deg, #ecfeff 0%, #f0f9ff 50%, #fdf4ff 100%);
+}
+
+.admin-container {
+  @apply min-h-screen flex flex-col relative z-1;
+}
+
+/* ============================================
+   ADMIN HEADER
+   ============================================ */
+
+.admin-header {
+  @apply flex items-center justify-between px-8 py-4 backdrop-blur-lg border-b border-slate-200;
+  background: var(--card-bg);
+  animation: fadeInDown 0.4s ease-out;
+}
+
+.header-brand {
+  @apply flex items-center gap-3;
+}
+
+.brand-logo {
+  @apply w-12 h-12 rounded-2xl flex items-center justify-center text-white;
+  background: linear-gradient(135deg, #0891b2, #06b6d4);
+  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+}
+
+.brand-text {
+  @apply flex flex-col;
+}
+
+.brand-name {
+  @apply text-lg font-bold text-slate-800;
+}
+
+.brand-subtitle {
+  @apply text-xs text-slate-400;
+}
+
+.header-actions {
+  @apply flex items-center gap-4;
+}
+
+.user-badge {
+  @apply flex items-center gap-3 px-4 py-2 rounded-full border border-slate-200 bg-white;
+}
+
+.user-avatar {
+  @apply w-8 h-8 rounded-full flex items-center justify-center text-white;
+  background: linear-gradient(135deg, #0891b2, #06b6d4);
+}
+
+.user-details {
+  @apply flex flex-col;
+}
+
+.user-status {
+  @apply text-xs text-slate-400;
+}
+
+.user-name {
+  @apply text-sm font-semibold text-slate-800;
+}
+
+.logout-btn {
+  @apply flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-xl text-slate-600 text-sm font-medium cursor-pointer transition-all duration-300;
+}
+
+.logout-btn:hover {
+  @apply border-red-400 text-red-500 bg-red-50;
+}
+
+/* ============================================
+   MAIN CONTENT
+   ============================================ */
+
+.admin-main {
+  @apply flex-1 p-6 flex flex-col gap-6 max-w-7xl mx-auto w-full;
+  animation: fadeInUp 0.5s ease-out 0.2s both;
+}
+
+/* ============================================
+   PAGE HEADER
+   ============================================ */
+
+.page-header {
+  @apply flex items-center justify-between flex-wrap gap-4;
+}
+
+.page-title-section {
+  @apply flex flex-col gap-1;
+}
+
+.page-title {
+  @apply text-2xl font-bold text-slate-800;
+}
+
+.page-subtitle {
+  @apply text-sm text-slate-500;
+}
+
+/* ============================================
+   STATS CARDS
+   ============================================ */
+
+.stats-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4;
+}
+
+.stat-card {
+  @apply p-5 rounded-2xl border border-white/80 backdrop-blur-lg flex items-center gap-4;
+  background: var(--card-bg);
+  box-shadow: var(--shadow-md);
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+.stat-card:nth-child(1) { animation-delay: 0.1s; }
+.stat-card:nth-child(2) { animation-delay: 0.15s; }
+.stat-card:nth-child(3) { animation-delay: 0.2s; }
+.stat-card:nth-child(4) { animation-delay: 0.25s; }
+
+.stat-icon {
+  @apply w-12 h-12 rounded-xl flex items-center justify-center text-white shrink-0;
+}
+
+.stat-icon--total {
+  background: linear-gradient(135deg, #0891b2, #06b6d4);
+}
+
+.stat-icon--amount {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+}
+
+.stat-icon--paid {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.stat-icon--overdue {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.stat-content {
+  @apply flex flex-col gap-0.5;
+}
+
+.stat-value {
+  @apply text-2xl font-bold text-slate-800;
+}
+
+.stat-label {
+  @apply text-sm text-slate-500;
+}
+
+/* ============================================
+   SEMESTER FILTER
+   ============================================ */
+
+.filter-bar {
+  @apply flex items-center gap-4 flex-wrap;
+}
+
+.filter-select {
+  @apply px-4 py-3 bg-white border border-slate-200 rounded-xl text-sm text-slate-700 cursor-pointer min-w-52 transition-all outline-none;
+}
+
+.filter-select:focus {
+  @apply border-cyan-400;
+  box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.1);
+}
+
+/* ============================================
+   SEMESTER SECTIONS
+   ============================================ */
+
+.semester-sections {
+  @apply flex flex-col gap-8;
+}
+
+.semester-section {
+  @apply rounded-2xl border border-white/80 backdrop-blur-lg overflow-hidden;
+  background: var(--card-bg);
+  box-shadow: var(--shadow-xl);
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+.semester-header {
+  @apply flex items-center justify-between px-6 py-5 border-b border-slate-100;
+  background: linear-gradient(135deg, #f0fdfa 0%, #ecfeff 100%);
+}
+
+.semester-info {
+  @apply flex items-center gap-4;
+}
+
+.semester-icon {
+  @apply w-10 h-10 rounded-xl flex items-center justify-center text-white;
+  background: linear-gradient(135deg, #0891b2, #06b6d4);
+}
+
+.semester-details {
+  @apply flex flex-col gap-0.5;
+}
+
+.semester-name {
+  @apply text-lg font-bold text-slate-800;
+}
+
+.semester-year {
+  @apply text-sm text-slate-500;
+}
+
+.semester-stats {
+  @apply flex items-center gap-6;
+}
+
+.semester-stat {
+  @apply flex flex-col items-end gap-0.5;
+}
+
+.semester-stat-value {
+  @apply text-lg font-bold text-slate-800;
+}
+
+.semester-stat-label {
+  @apply text-xs text-slate-400;
+}
+
+/* ============================================
+   PAYMENT TABLE
+   ============================================ */
+
+.payment-table {
+  @apply w-full;
+}
+
+.payment-table thead {
+  @apply bg-slate-50;
+}
+
+.payment-table th {
+  @apply px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider;
+}
+
+.payment-table tbody tr {
+  @apply border-b border-slate-50 transition-colors;
+}
+
+.payment-table tbody tr:last-child {
+  @apply border-b-0;
+}
+
+.payment-table tbody tr:hover {
+  @apply bg-slate-50/50;
+}
+
+.payment-table td {
+  @apply px-6 py-4 text-sm text-slate-700;
+}
+
+.student-id {
+  @apply font-mono font-semibold text-slate-800 bg-slate-100 px-2 py-1 rounded;
+}
+
+.student-info {
+  @apply flex flex-col gap-0.5;
+}
+
+.student-name {
+  @apply font-medium text-slate-800;
+}
+
+.student-email {
+  @apply text-xs text-slate-400;
+}
+
+.payment-amount {
+  @apply font-bold text-slate-800;
+}
+
+.payment-date {
+  @apply text-slate-600;
+}
+
+.status-badge {
+  @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold;
+}
+
+.status-badge--paid {
+  @apply bg-emerald-100 text-emerald-700;
+}
+
+.status-badge--overdue {
+  @apply bg-amber-100 text-amber-700;
+}
+
+.status-dot {
+  @apply w-2 h-2 rounded-full;
+}
+
+.status-dot--paid {
+  @apply bg-emerald-500;
+}
+
+.status-dot--overdue {
+  @apply bg-amber-500;
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+
+.empty-state {
+  @apply flex flex-col items-center justify-center py-16 text-center;
+}
+
+.empty-icon {
+  @apply text-slate-300 mb-4;
+}
+
+.empty-title {
+  @apply text-lg font-semibold text-slate-700 mb-2;
+}
+
+.empty-description {
+  @apply text-sm text-slate-500;
+}
+
+/* ============================================
+   LOADING STATE
+   ============================================ */
+
+.loading-state {
+  @apply flex flex-col items-center justify-center py-16 text-slate-500;
+}
+
+.loading-spinner {
+  @apply w-8 h-8 border-3 border-slate-200 border-t-cyan-500 rounded-full animate-spin mb-4;
+}
+
+/* ============================================
+   HELP BUTTON
+   ============================================ */
+
+.help-button {
+  @apply fixed bottom-6 right-6 w-12 h-12 rounded-full flex items-center justify-center text-white cursor-pointer transition-all duration-300 z-50 border-none;
+  background: linear-gradient(135deg, #0891b2, #06b6d4);
+  box-shadow: 0 4px 20px rgba(6, 182, 212, 0.4);
+}
+
+.help-button:hover {
+  @apply -translate-y-1;
+  box-shadow: 0 6px 25px rgba(6, 182, 212, 0.5);
+}
+
+/* ============================================
+   SUMMARY BAR (inside semester section)
+   ============================================ */
+
+.semester-summary {
+  @apply flex items-center justify-between px-6 py-4 bg-slate-50 border-t border-slate-100;
+}
+
+.summary-item {
+  @apply flex items-center gap-2;
+}
+
+.summary-label {
+  @apply text-sm text-slate-500;
+}
+
+.summary-value {
+  @apply text-base font-bold text-slate-800;
+}
+
+.summary-value--highlight {
+  @apply text-cyan-600;
+}
+
+/* ============================================
+   NO PAYMENTS STATE (inside table)
+   ============================================ */
+
+.no-payments-row {
+  @apply text-center py-8 text-slate-400;
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================ */
+
+@media (max-width: 768px) {
+  .admin-header {
+    @apply px-4 py-3 flex-wrap gap-4;
+  }
+
+  .header-actions {
+    @apply w-full justify-between;
+  }
+
+  .admin-main {
+    @apply px-4;
+  }
+
+  .page-header {
+    @apply flex-col items-start;
+  }
+
+  .stats-grid {
+    @apply grid-cols-2;
+  }
+
+  .filter-bar {
+    @apply flex-col;
+  }
+
+  .filter-select {
+    @apply w-full min-w-0;
+  }
+
+  .semester-header {
+    @apply flex-col items-start gap-4;
+  }
+
+  .semester-stats {
+    @apply w-full justify-between;
+  }
+
+  .semester-section {
+    @apply overflow-x-auto;
+  }
+
+  .payment-table {
+    @apply min-w-[600px];
+  }
+
+  .semester-summary {
+    @apply flex-wrap gap-4;
+  }
+}
+
