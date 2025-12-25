@@ -6,6 +6,7 @@ import { User } from '@src/repos/entities/User';
 import { IReq, IRes } from '@src/routes/common/types';
 import { In } from 'typeorm';
 import logger from 'jet-logger';
+import { StudentClass } from '@src/repos/entities/StudentClass';
 
 export const createClass = async (req: IReq, res: IRes) => {
   const data = req.body;
@@ -40,6 +41,7 @@ export interface ClassItem {
   lecturer?: User;
   room?: Room;
   semester?: Semester;
+  classStudents?: StudentClass[];
   currentRegisteredStudents: number;
 }
 
@@ -64,6 +66,7 @@ export const getListClasses = async (req: IReq, res: IRes) => {
         lecturer: true,
         room: true,
         semester: true,
+        classStudents: true,
       },
     });
 
@@ -85,6 +88,7 @@ export const getListClasses = async (req: IReq, res: IRes) => {
       lecturer: c.lecturer,
       room: c.room,
       semester: c.semester,
+      classStudents: c.classStudents,
       currentRegisteredStudents:
         currentRegisteredStudents.filter((sc) => sc.classId === c.id)?.length || 0,
     }));

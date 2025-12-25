@@ -32,6 +32,13 @@ export interface SemesterInfo {
   toYear: number;
 }
 
+export interface StudentClassInfo {
+  id: number;
+  studentId: number;
+  classId: number;
+  student?: UserInfo;
+}
+
 // Request types
 export interface CreateClassRequest {
   course_id: number;
@@ -45,6 +52,19 @@ export interface CreateClassRequest {
 
 export interface GetListClassParams {
   semester_id?: number;
+}
+
+export interface RegisterClassRequest {
+  student_id: number;
+  class_id: number;
+}
+
+export interface RegisterClassResponse {
+  message: string;
+}
+
+export interface CancelRegistrationResponse {
+  message: string;
 }
 
 // Response types
@@ -61,6 +81,7 @@ export interface ClassItem {
   lecturer?: UserInfo;
   room?: RoomInfo;
   semester?: SemesterInfo;
+  classStudents?: StudentClassInfo[];
   currentRegisteredStudents: number;
 }
 
@@ -92,6 +113,25 @@ export const classService = {
     const response = await api.get<GetListClassResponse>("/classes/all", {
       params
     });
+    return response.data;
+  },
+
+  registerClass: async (
+    data: RegisterClassRequest
+  ): Promise<RegisterClassResponse> => {
+    const response = await api.post<RegisterClassResponse>(
+      "/classes/register",
+      data
+    );
+    return response.data;
+  },
+
+  cancelRegistration: async (
+    id: number
+  ): Promise<CancelRegistrationResponse> => {
+    const response = await api.delete<CancelRegistrationResponse>(
+      `/classes/delete/${id}`
+    );
     return response.data;
   }
 };

@@ -1,11 +1,23 @@
+import { useEffect } from "react";
 import { Routes, Route, Navigate } from "react-router";
 import LoginPage from "./pages/LoginPage";
 import DashboardPage from "./pages/DashboardPage";
 import { useAuthStore } from "./stores/useAuthStore";
+import { useSemesterStore } from "./stores/useSemesterStore";
 
 // Protected route wrapper
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const fetchAndDetectCurrentSemester = useSemesterStore(
+    (state) => state.fetchAndDetectCurrentSemester
+  );
+
+  // Fetch and detect current semester when user is authenticated
+  useEffect(() => {
+    if (isAuthenticated) {
+      fetchAndDetectCurrentSemester();
+    }
+  }, [isAuthenticated, fetchAndDetectCurrentSemester]);
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;

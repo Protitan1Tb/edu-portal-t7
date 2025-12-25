@@ -1,0 +1,1 @@
+export const BASE_PRICE_PER_CREDIT = 360_000;
