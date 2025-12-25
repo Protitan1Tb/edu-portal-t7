@@ -35,6 +35,13 @@ export default {
     Update: '/update/:id',
     Delete: '/delete/:id',
     Get: '/all',
+    Register: '/register',
   },
-  Policies: {},
+  Policies: {
+    Base: '/policies',
+    Create: '/create',
+    Update: '/update/:id',
+    Delete: '/delete/:id',
+    Get: '/all',
+  },
 } as const;

@@ -15,7 +15,7 @@ export class Policy {
     nullable: false,
     type: 'varchar',
   })
-  policyName: string;
+  name: string;
 
   @Column({
     name: 'discount_percent',

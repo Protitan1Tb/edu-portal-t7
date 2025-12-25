@@ -23,7 +23,7 @@ export class StudentClass {
   classId: number;
 
   @ManyToOne('User', 'studentClasses')
-  @JoinColumn({ name: 'user_id' })
+  @JoinColumn({ name: 'student_id' })
   student?: User;
 
   @ManyToOne('Class', 'classStudents')

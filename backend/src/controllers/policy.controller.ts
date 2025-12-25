@@ -1,0 +1,63 @@
+import { policyRepo } from '@src/repos/data-source';
+import { IReq, IRes } from '@src/routes/common/types';
+
+export const createPolicy = async (req: IReq, res: IRes) => {
+  const { name, discount_percent } = req.body;
+
+  const newPolicy = policyRepo.create({
+    name,
+    discount_percent,
+  });
+
+  await policyRepo.save(newPolicy);
+
+  return res.json({
+    message: 'Policy created successfully',
+  });
+};
+
+export const updatePolicy = async (req: IReq, res: IRes) => {
+  try {
+    const { id } = req.params;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const body = req.body as Record<string, any>;
+
+    const policyExist = await policyRepo.findOneBy({ id: Number(id) });
+    if (!policyExist) {
+      return res.status(404).json({ message: 'Policy not found' });
+    }
+
+    Object.assign(policyExist, body);
+
+    const savedPolicy = await policyRepo.save(policyExist);
+    return res.json({
+      message: 'Update policy successfully',
+      data: savedPolicy,
+    });
+  } catch (error) {
+    return res.status(500).json({ message: 'error during server update' });
+  }
+};
+
+export const deletePolicy = async (req: IReq, res: IRes) => {
+  try {
+    const { id } = req.params;
+    const policyExist = await policyRepo.findOneBy({ id: Number(id) });
+    if (!policyExist) {
+      return res.status(404).json({ message: 'The policy not found' });
+    }
+    await policyRepo.remove(policyExist);
+    return res.json({ message: 'Delete policy successfully' });
+  } catch (error) {
+    return res.status(500).json({ message: 'error during server delete' });
+  }
+};
+
+export const getListPolicy = async (req: IReq, res: IRes) => {
+  try {
+    const policies = await policyRepo.find();
+    return res.json({ data: policies });
+  } catch (error) {
+    return res.status(500).json({ message: 'error during server get list policy' });
+  }
+};

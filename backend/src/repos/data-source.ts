@@ -44,3 +44,4 @@ export const courseResultRepo = AppDataSource.getRepository(CourseResult);
 export const roomRepo = AppDataSource.getRepository(Room);
 export const semesterRepo = AppDataSource.getRepository(Semester);
 export const transactionRepo = AppDataSource.getRepository(Transaction);
+export const studentClassRepo = AppDataSource.getRepository(StudentClass);

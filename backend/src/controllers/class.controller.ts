@@ -1,4 +1,4 @@
-import { classRepo, courseRepo } from '@src/repos/data-source';
+import { classRepo, courseRepo, studentClassRepo } from '@src/repos/data-source';
 import { Semester } from '@src/repos/entities/Semester';
 import { IReq, IRes } from '@src/routes/common/types';
 
@@ -40,5 +40,33 @@ export const getListClasses = async (req: IReq, res: IRes) => {
     });
   } catch (error) {
     return res.status(500).json({ message: 'Internal Server Error' });
+  }
+};
+
+export const registerClass = async (req: IReq, res: IRes) => {
+  const { student_id, class_id } = req.body;
+  const newRegistration = studentClassRepo.create({
+    studentId: student_id,
+    classId: class_id,
+  });
+
+  await studentClassRepo.save(newRegistration);
+
+  return res.status(201).json({
+    message: 'Đăng ký môn học thành công',
+  });
+};
+
+export const cancelClassRegistration = async (req: IReq, res: IRes) => {
+  try {
+    const { id } = req.params;
+    const cancelClassRegister = await studentClassRepo.findOneBy({ id: Number(id) });
+    if (!cancelClassRegister) {
+      return res.status(404).json({ message: 'The class not found' });
+    }
+    await studentClassRepo.remove(cancelClassRegister);
+    return res.json({ message: 'Delete class successfully' });
+  } catch (error) {
+    return res.status(500).json({ message: 'error during sever delete' });
   }
 };

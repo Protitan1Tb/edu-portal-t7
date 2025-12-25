@@ -202,3 +202,29 @@ export const CreateClassSchema = z
 export const GetListClassSchema = z.object({
   semester_id: z.coerce.number().int().positive().optional(),
 });
+
+export const RegisterClassSchema = z.object({
+  student_id: z.number().int().positive(),
+  class_id: z.number().int().positive(),
+});
+
+export const createPolicySchema = z.object({
+  name: z
+    .string({
+      error: (iss) => (iss.input === undefined ? 'name is required' : 'name must be a string'),
+    })
+    .trim()
+    .min(1, { message: 'name must not be empty' }), // Đảm bảo tên không rỗng
+
+  discount_percent: z.coerce
+    .number({
+      error: (iss) =>
+        iss.input === undefined
+          ? 'discount_percent is required'
+          : 'discount_percent must be a number',
+    })
+    .min(0, 'discount_percent must be positive or zero') // Không được âm
+    .max(100, 'discount_percent must be less than or equal to 100'), // Thường % sẽ max là 100
+});
+
+export const updatePolicySchema = createPolicySchema.partial();
