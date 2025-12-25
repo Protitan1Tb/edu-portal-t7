@@ -60,20 +60,26 @@ export const getListPolicy = async (req: IReq, res: IRes) => {
   try {
     const { student_id } = req.query;
 
-    const query = policyRepo.createQueryBuilder('policy');
-
-    if (student_id) {
-      query
-        .innerJoin('policy.users', 'user')
-        .where('user.id = :studentId', { studentId: Number(student_id) });
-    }
-
-    const policies = await query.getMany();
-
-    return res.json({ data: policies });
+    const policies = await policyRepo.find({
+      where: {
+        userPolicies: {
+          userId: (student_id as number) || req.user?.id,
+        },
+      },
+      select: ['id', 'name', 'discountPercent'],
+      order: { id: 'DESC' },
+      relations: {
+        userPolicies: true,
+      },
+    });
+    return res.json({
+      message: 'Lấy danh sách policy thành công',
+      count: policies.length,
+      data: policies,
+    });
   } catch (error) {
     console.error(error);
-    return res.status(500).json({ message: 'Error during server get list policy' });
+    return res.status(500).json({ message: 'Internal Server Error' });
   }
 };
 
@@ -86,9 +92,7 @@ export const getPoliciesByUser = async (req: IReq, res: IRes) => {
       relations: ['policy'],
     });
 
-    const policies = userPolicies
-      .filter((up) => up.policy)
-      .map((up) => up.policy);
+    const policies = userPolicies.filter((up) => up.policy).map((up) => up.policy);
 
     return res.json({ data: policies });
   } catch (error) {
