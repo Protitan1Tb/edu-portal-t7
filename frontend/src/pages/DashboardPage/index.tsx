@@ -17,14 +17,17 @@ import { useAuthStore } from "../../stores/useAuthStore";
 import { classService } from "../../services/class.service";
 import type { CourseType } from "../../types/class";
 import "./DashboardPage.css";
+import { useSemesterStore } from "../../stores/useSemesterStore";
 
 export default function DashboardPage() {
+  // get semester from store
+  const currentSemester = useSemesterStore((state) => state.currentSemester);
   const [activeTab, setActiveTab] = useState<TabId>("register");
   const [activeCourseType, setActiveCourseType] =
     useState<CourseType>("required");
 
   // Fetch classes data
-  const { courses, isLoading } = useClasses();
+  const { courses, isLoading } = useClasses(currentSemester?.id);
 
   // Filter management
   const { filters, setFilter, coursesByType, courseCounts } =
@@ -62,8 +65,6 @@ export default function DashboardPage() {
 
   // Extract filter options from data
   const departments = useMemo(() => extractDepartments(courses), [courses]);
-
-  console.log("coursesByType: ", coursesByType);
 
   // Get courses for current type
   const currentCourses = coursesByType[activeCourseType];

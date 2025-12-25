@@ -44,4 +44,8 @@ export default {
     Delete: '/delete/:id',
     Get: '/all',
   },
+  Semesters: {
+    Base: '/semesters',
+    Get: '/all',
+  },
 } as const;
