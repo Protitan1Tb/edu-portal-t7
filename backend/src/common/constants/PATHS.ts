@@ -1,6 +1,3 @@
-import { Class } from '@src/repos/entities/Class';
-import { Transaction } from 'typeorm';
-
 export default {
   Base: '/api',
   Auth: {
@@ -54,5 +51,15 @@ export default {
     Base: '/transactions',
     Create: '/create',
     Get: '/all',
+  },
+
+  Settings: {
+    Base: '/settings',
+    Get: '/all',
+    GetByName: '/:name',
+    Create: '/create',
+    Update: '/:name',
+    UpdateBulk: '/bulk',
+    Delete: '/:name',
   },
 } as const;

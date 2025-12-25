@@ -55,8 +55,8 @@ function transformToCoursesWithClasses(
         code: classItem.course.code,
         title: classItem.course.title,
         description: classItem.course.content,
-        credits: Math.floor(classItem.course.price / 1000000), // Approximate credits
-        type: getCourseType(classItem.course.code),
+        credit: classItem.course.credit,
+        type: classItem.course.type ?? getCourseType(classItem.course.code),
         department: getDepartment(classItem.course.code),
         classes: [],
         registeredClassId: undefined

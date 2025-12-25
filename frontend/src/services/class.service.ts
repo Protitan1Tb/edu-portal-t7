@@ -8,6 +8,8 @@ export interface CourseInfo {
   content: string;
   parentCourseId: number | null;
   price: number;
+  credit: number;
+  type: "required" | "general" | "elective";
 }
 
 export interface UserInfo {

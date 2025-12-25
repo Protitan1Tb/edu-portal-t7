@@ -9,6 +9,7 @@ import { Room } from './entities/Room';
 import { Semester } from './entities/Semester';
 import { Transaction } from './entities/Transaction';
 import { StudentClass } from './entities/StudentClass';
+import { Setting } from './entities/Setting';
 
 export const AppDataSource = new DataSource({
   type: 'postgres',
@@ -30,6 +31,7 @@ export const AppDataSource = new DataSource({
     Semester,
     Transaction,
     StudentClass,
+    Setting,
   ],
   subscribers: [],
   migrations: [],
@@ -45,3 +47,4 @@ export const roomRepo = AppDataSource.getRepository(Room);
 export const semesterRepo = AppDataSource.getRepository(Semester);
 export const transactionRepo = AppDataSource.getRepository(Transaction);
 export const studentClassRepo = AppDataSource.getRepository(StudentClass);
+export const settingRepo = AppDataSource.getRepository(Setting);

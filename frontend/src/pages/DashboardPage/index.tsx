@@ -18,15 +18,17 @@ import { classService } from "../../services/class.service";
 import type { CourseType } from "../../types/class";
 import "./DashboardPage.css";
 import { useSemesterStore } from "../../stores/useSemesterStore";
+import { useSettingStore } from "../../stores/useSettingStore";
 
 export default function DashboardPage() {
   // get semester from store
   const currentSemester = useSemesterStore((state) => state.currentSemester);
+  const settings = useSettingStore((state) => state.settings);
   const [activeCourseType, setActiveCourseType] =
     useState<CourseType>("required");
 
   // Fetch classes data
-  const { courses, isLoading } = useClasses(currentSemester?.id);
+  const { courses, isLoading, refetch } = useClasses(currentSemester?.id);
 
   // Filter management
   const { filters, setFilter, coursesByType, courseCounts } =
@@ -52,7 +54,7 @@ export default function DashboardPage() {
     selectedClasses.forEach((_, courseId) => {
       const course = courses.find((c) => c.id === courseId);
       if (course) {
-        totalCredits += course.credits;
+        totalCredits += course.credit;
       }
     });
     return totalCredits;
@@ -117,6 +119,7 @@ export default function DashboardPage() {
       alert("Có lỗi xảy ra khi đăng ký. Vui lòng thử lại sau.");
     } finally {
       setIsSubmitting(false);
+      refetch();
     }
   };
 

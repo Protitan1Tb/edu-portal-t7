@@ -8,7 +8,7 @@ export interface RegisteredClassInfo {
   id: number;
   courseCode: string;
   courseTitle: string;
-  courseCredits: number;
+  courseCredit: number;
   lecturerName: string;
   schedule: {
     day: number;
@@ -79,7 +79,7 @@ function transformToRegisteredClasses(
       id: classItem.id,
       courseCode: classItem.course.code,
       courseTitle: classItem.course.title,
-      courseCredits: Math.floor(classItem.course.price / 1000000),
+      courseCredit: classItem.course.credit,
       lecturerName: classItem.lecturer?.username || "Unknown",
       schedule: {
         day,
@@ -133,7 +133,9 @@ export function useRegisteredClasses(
       setRawClasses(response.data);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Failed to fetch registered classes"
+        err instanceof Error
+          ? err.message
+          : "Failed to fetch registered classes"
       );
     } finally {
       setIsLoading(false);
@@ -157,7 +159,7 @@ export function useRegisteredClasses(
   const stats = useMemo(() => {
     const uniqueCourses = new Set(registeredClasses.map((c) => c.courseCode));
     const totalCredits = registeredClasses.reduce(
-      (sum, c) => sum + c.courseCredits,
+      (sum, c) => sum + c.courseCredit,
       0
     );
     const approvedCount = registeredClasses.filter(
@@ -205,4 +207,3 @@ export function getUniqueCourses(
 
   return Array.from(courseMap.values());
 }
-

@@ -6,7 +6,7 @@ import { DeepPartial } from 'typeorm';
 import z from 'zod';
 
 export const createCourse = async (req: IReq, res: IRes) => {
-  const { code, title, content, parentCourseId, price } = req.body;
+  const { code, title, content, parentCourseId, price, credit } = req.body;
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const payload: Record<string, any> = {
@@ -15,6 +15,7 @@ export const createCourse = async (req: IReq, res: IRes) => {
     content,
     parentCourseId,
     price,
+    credit,
   };
 
   if (parentCourseId) {

@@ -5,6 +5,7 @@ import DashboardPage from "./pages/DashboardPage";
 import CoursesPage from "./pages/CoursesPage";
 import { useAuthStore } from "./stores/useAuthStore";
 import { useSemesterStore } from "./stores/useSemesterStore";
+import { useSettingStore } from "./stores/useSettingStore";
 
 // Protected route wrapper
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -12,13 +13,16 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const fetchAndDetectCurrentSemester = useSemesterStore(
     (state) => state.fetchAndDetectCurrentSemester
   );
+  const fetchSettings = useSettingStore((state) => state.fetchSettings);
 
   // Fetch and detect current semester when user is authenticated
+  // Also load all settings
   useEffect(() => {
     if (isAuthenticated) {
       fetchAndDetectCurrentSemester();
+      fetchSettings();
     }
-  }, [isAuthenticated, fetchAndDetectCurrentSemester]);
+  }, [isAuthenticated, fetchAndDetectCurrentSemester, fetchSettings]);
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;

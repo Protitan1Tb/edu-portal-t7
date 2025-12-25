@@ -146,6 +146,13 @@ export const createCourseSchema = z.object({
     .int('Parent Course  be an integer') // Phải là số nguyên
     .positive('Parent Course  be positive')
     .optional(), // Phải là số dương
+  credit: z.coerce
+    .number({
+      error: (iss) => (iss.input === undefined ? 'credit is required' : 'credit must be a number'),
+    })
+    .int('Credit must be an integer')
+    .min(1, 'Credit must be at least 1')
+    .max(10, 'Credit must be at most 10'),
 });
 
 export const updateCourseSchema = createCourseSchema.partial();
@@ -240,3 +247,31 @@ export const createTransactionSchema = z.object({
 
   value: z.coerce.number().positive('Value must be a positive number'),
 });
+
+export const createSettingSchema = z.object({
+  name: z
+    .string({
+      error: (iss) => (iss.input === undefined ? 'name is required' : 'name must be a string'),
+    })
+    .trim()
+    .min(1, { message: 'name must not be empty' }),
+  value: z
+    .string({
+      error: (iss) => (iss.input === undefined ? 'value is required' : 'value must be a string'),
+    })
+    .trim()
+    .nullable()
+    .optional(),
+});
+
+export const updateSettingSchema = z.object({
+  value: z
+    .string({
+      error: (iss) => (iss.input === undefined ? 'value is required' : 'value must be a string'),
+    })
+    .trim()
+    .nullable()
+    .optional(),
+});
+
+export const updateSettingsBulkSchema = z.record(z.string(), z.string().nullable());

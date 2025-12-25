@@ -52,7 +52,7 @@ export interface CourseWithClasses {
   code: string;
   title: string;
   description: string;
-  credits: number;
+  credit: number;
   type: CourseType;
   department: string;
   classes: ClassInfo[];
