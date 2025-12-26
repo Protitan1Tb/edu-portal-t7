@@ -116,6 +116,7 @@ export function RegisteredClassList({
   });
 
   const courses = Array.from(courseMap.values());
+  console.log("courses: ", courses);
 
   return (
     <div className="registered-class-list card">

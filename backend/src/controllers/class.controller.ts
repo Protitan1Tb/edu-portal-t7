@@ -124,8 +124,13 @@ export const registerClass = async (req: IReq, res: IRes) => {
 
 export const cancelClassRegistration = async (req: IReq, res: IRes) => {
   try {
-    const { id } = req.params;
-    const cancelClassRegister = await studentClassRepo.findOneBy({ id: Number(id) });
+    const { id: classId } = req.params;
+    const cancelClassRegister = await studentClassRepo.findOneBy({
+      classId: classId as number,
+      // eslint-disable-next-line @typescript-eslint/non-nullable-type-assertion-style
+      studentId: (req.user?.id as number) || 0,
+    });
+
     if (!cancelClassRegister) {
       return res.status(404).json({ message: "Student didn't register this class" });
     }

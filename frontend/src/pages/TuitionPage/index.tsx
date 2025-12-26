@@ -52,7 +52,7 @@ export default function TuitionPage() {
 
   useEffect(() => {
     console.log("hasPaidCurrentSemester: ", hasPaidCurrentSemester);
-    setPaymentSuccess(true);
+    setPaymentSuccess(hasPaidCurrentSemester);
   }, [hasPaidCurrentSemester]);
 
   // Fetch user-specific policies (discounts)
