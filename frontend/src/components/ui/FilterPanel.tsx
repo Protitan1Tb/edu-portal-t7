@@ -72,7 +72,7 @@ export function FilterPanel({
             onChange={(val) => onFilterChange("lecturer", val)}
             options={teachers.map((t) => ({
               value: String(t.id),
-              label: `${t.username} - ${t.email}`
+              label: t.username
             }))}
             placeholder="Tất cả"
           />
